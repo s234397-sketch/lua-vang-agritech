@@ -24,12 +24,19 @@
     </script>
     <script src="thong-bao-ui.js"></script>
     <style>
+        :root {
+            --page-lua-glass: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(236, 253, 245, 0.94) 100%);
+            --page-lua-border: rgba(167, 243, 208, 0.85);
+            --page-lua-shadow: 0 12px 32px rgba(6, 78, 59, 0.1);
+            --page-lua-shadow-hover: 0 20px 40px rgba(6, 78, 59, 0.16);
+        }
+
         body.page-rice-field-bg {
             position: relative;
             color: #1f2937;
             background-color: #cfe6d8 !important;
             background-image:
-                linear-gradient(180deg, rgba(6, 78, 59, 0.3), rgba(13, 148, 136, 0.26) 48%, rgba(6, 95, 70, 0.4)),
+                linear-gradient(180deg, rgba(6, 78, 59, 0.28) 0%, rgba(13, 148, 136, 0.22) 48%, rgba(6, 95, 70, 0.36) 100%),
                 url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=90') !important;
             background-size: cover !important;
             background-position: center top !important;
@@ -43,12 +50,13 @@
         }
 
         .page-rice-field-bg .agritech-hero.hero-rice-bg {
-            background-color: #064e3b;
+            background-color: #064e3b !important;
             background-image:
-                linear-gradient(105deg, rgba(3, 46, 35, 0.84), rgba(6, 78, 59, 0.54) 55%, rgba(4, 95, 70, 0.72)),
-                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=90');
+                linear-gradient(105deg, rgba(3, 46, 35, 0.84) 0%, rgba(6, 78, 59, 0.54) 55%, rgba(4, 95, 70, 0.72) 100%),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=90') !important;
             background-size: cover;
             background-position: center;
+            background-repeat: no-repeat;
             border: 1px solid rgba(167, 243, 208, 0.35);
             box-shadow: 0 24px 60px rgba(6, 78, 59, 0.2);
         }
@@ -56,26 +64,140 @@
         .page-rice-field-bg #danh-sach-su-kien > div:not(.col-span-3),
         .page-rice-field-bg #danh-sach-su-kien > .col-span-3,
         .page-rice-field-bg #modalDangKy > div {
-            background: linear-gradient(165deg, rgba(255, 255, 255, 0.96), rgba(236, 253, 245, 0.94));
+            background: var(--page-lua-glass);
             border: 1px solid rgba(167, 243, 208, 0.78);
-            box-shadow: 0 12px 32px rgba(6, 78, 59, 0.1);
+            box-shadow: var(--page-lua-shadow);
             -webkit-backdrop-filter: blur(12px);
             backdrop-filter: blur(12px);
         }
 
-        .page-rice-field-bg #danh-sach-su-kien > div:not(.col-span-3) {
-            transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+        .eco-card {
+            background: var(--lua-glass);
+            border: 1px solid var(--lua-border);
         }
 
+        .eco-card-soft {
+            background: linear-gradient(180deg, rgba(240, 253, 244, 0.96) 0%, rgba(220, 252, 231, 0.88) 100%);
+            border: 1px solid rgba(134, 239, 172, 0.75);
+        }
+
+        @keyframes heroReveal {
+            0% { opacity: 0; transform: translateY(22px) scale(0.985); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-9px) rotate(2deg); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.45; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.12); }
+        }
+
+        @keyframes cardEnter {
+            0% { opacity: 1; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-animate {
+            animation: heroReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .wheat-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        .glow-pulse {
+            animation: pulseGlow 4.5s ease-in-out infinite;
+        }
+
+        .reveal-item {
+            opacity: 1;
+            transform: none;
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dynamic-stagger {
+            opacity: 1;
+            animation: cardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: var(--delay, 0ms);
+        }
+
+        .modern-lift,
+        .page-rice-field-bg #danh-sach-su-kien > div:not(.col-span-3) {
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease;
+        }
+
+        .modern-lift:hover,
         .page-rice-field-bg #danh-sach-su-kien > div:not(.col-span-3):hover {
-            transform: translateY(-4px);
-            border-color: rgba(16, 185, 129, 0.42);
-            box-shadow: 0 20px 40px rgba(6, 78, 59, 0.16);
+            transform: translateY(-6px);
+            border-color: rgba(16, 185, 129, 0.65);
+            box-shadow: var(--page-lua-shadow-hover);
+        }
+
+        .modern-lift:active {
+            transform: translateY(-2px) scale(0.99);
+        }
+
+        .page-rice-field-bg #danh-sach-su-kien > div:not(.col-span-3) > div:first-child {
+            background:
+                radial-gradient(circle at 90% 15%, rgba(52, 211, 153, 0.22), transparent 32%),
+                linear-gradient(135deg, #064e3b, #047857) !important;
+        }
+
+        .page-rice-field-bg #danh-sach-su-kien button {
+            position: relative;
+            overflow: hidden;
+            transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        .page-rice-field-bg #danh-sach-su-kien button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+            transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .page-rice-field-bg #danh-sach-su-kien button:hover::after {
+            left: 140%;
+        }
+
+        .page-rice-field-bg input:focus,
+        .page-rice-field-bg select:focus,
+        .page-rice-field-bg textarea:focus {
+            background-color: #fff;
+            border-color: rgba(16, 185, 129, 0.65);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
         }
 
         @media (max-width: 1024px) {
             body.page-rice-field-bg {
                 background-attachment: scroll;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-animate, .wheat-float, .glow-pulse, .reveal-item, .dynamic-stagger, .modern-lift,
+            .page-rice-field-bg #danh-sach-su-kien > div:not(.col-span-3),
+            .page-rice-field-bg #danh-sach-su-kien button::after {
+                animation: none !important;
+                transition: none !important;
+                opacity: 1 !important;
+                transform: none !important;
             }
         }
     </style>
@@ -87,7 +209,7 @@
 
     <!-- MAIN CONTENT: SỰ KIỆN -->
     <main class="max-w-7xl mx-auto px-4 py-8">
-        <div class="agritech-hero hero-rice-bg relative overflow-hidden rounded-3xl text-white p-6 md:p-9 mb-8">
+        <div class="agritech-hero hero-rice-bg hero-animate relative overflow-hidden rounded-3xl text-white p-6 md:p-9 mb-8">
             <div class="relative z-10 max-w-3xl">
                 <span class="glass-badge inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-wide">
                     <i class="fa-solid fa-calendar-check text-amber-300"></i>
@@ -96,7 +218,7 @@
                 <h1 class="text-2xl md:text-4xl font-black tracking-tight mt-4">Sự kiện & Hội thảo nông nghiệp</h1>
                 <p class="text-emerald-50/90 text-sm md:text-base leading-relaxed mt-2">Cập nhật lịch tập huấn kỹ thuật, công nghệ drone và giới thiệu giống lúa mới từ chuyên gia.</p>
             </div>
-            <i class="fa-solid fa-seedling absolute -right-4 -bottom-12 text-[150px] md:text-[210px] text-white/10 pointer-events-none" aria-hidden="true"></i>
+            <i class="fa-solid fa-seedling wheat-float absolute -right-4 -bottom-12 text-[150px] md:text-[210px] text-white/10 pointer-events-none" aria-hidden="true"></i>
         </div>
 
         <div id="danh-sach-su-kien" class="grid grid-cols-1 md:grid-cols-3 gap-8">
