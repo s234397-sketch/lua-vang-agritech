@@ -23,15 +23,73 @@
         }
     </script>
     <script src="thong-bao-ui.js"></script>
+    <style>
+        body.page-rice-field-bg {
+            position: relative;
+            color: #1f2937;
+            background-color: #cfe6d8 !important;
+            background-image:
+                linear-gradient(180deg, rgba(6, 78, 59, 0.3), rgba(13, 148, 136, 0.26) 48%, rgba(6, 95, 70, 0.4)),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=90') !important;
+            background-size: cover !important;
+            background-position: center top !important;
+            background-repeat: no-repeat !important;
+            background-attachment: fixed;
+        }
+
+        .page-rice-field-bg main {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-rice-field-bg .agritech-hero.hero-rice-bg {
+            background-color: #064e3b;
+            background-image:
+                linear-gradient(105deg, rgba(3, 46, 35, 0.84), rgba(6, 78, 59, 0.54) 55%, rgba(4, 95, 70, 0.72)),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=90');
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(167, 243, 208, 0.35);
+            box-shadow: 0 24px 60px rgba(6, 78, 59, 0.2);
+        }
+
+        .page-rice-field-bg .card-agritech,
+        .page-rice-field-bg .product-card,
+        .page-rice-field-bg #danh-sach-thue-may > .col-span-3,
+        .page-rice-field-bg #modal-dat-thue-nhanh > div,
+        .page-rice-field-bg #modal-qr-thue-may > div {
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.96), rgba(236, 253, 245, 0.94));
+            border: 1px solid rgba(167, 243, 208, 0.78);
+            box-shadow: 0 12px 32px rgba(6, 78, 59, 0.1);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+
+        .page-rice-field-bg .product-card {
+            transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+        }
+
+        .page-rice-field-bg .product-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(16, 185, 129, 0.42);
+            box-shadow: 0 20px 40px rgba(6, 78, 59, 0.16);
+        }
+
+        @media (max-width: 1024px) {
+            body.page-rice-field-bg {
+                background-attachment: scroll;
+            }
+        }
+    </style>
 </head>
-<body class="bg-luaBgKem min-h-screen text-gray-800 font-sans">
+<body class="page-rice-field-bg bg-luaBgKem min-h-screen text-gray-800 font-sans">
 
     <!-- HEADER DÙNG CHUNG -->
     <header id="site-header" class="bg-white shadow-sm sticky top-0 z-50"></header>
 
     <!-- MAIN -->
     <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
-        <section class="agritech-hero relative overflow-hidden rounded-3xl text-white p-6 md:p-9 mb-7">
+        <section class="agritech-hero hero-rice-bg relative overflow-hidden rounded-3xl text-white p-6 md:p-9 mb-7">
             <div class="relative z-10 max-w-3xl">
                 <span class="glass-badge inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-wide">
                     <i class="fa-solid fa-tractor text-amber-300"></i>
