@@ -37,6 +37,56 @@
     </script>
     <script src="thong-bao-ui.js"></script>
     <style>
+        /* Ảnh nền đồng lúa + drone lớn phía sau toàn trang */
+        body.page-rice-field-bg {
+            position: relative;
+            background-color: #eef5e8;
+            background-image:
+                linear-gradient(
+                    180deg,
+                    rgba(244, 248, 241, 0.42) 0%,
+                    rgba(232, 243, 224, 0.34) 45%,
+                    rgba(244, 246, 238, 0.78) 100%
+                ),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=85');
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed;
+        }
+
+        /* Drone trang trí góc trên nền đồng lúa */
+        .field-drone-backdrop {
+            position: fixed;
+            top: 96px;
+            left: 50%;
+            transform: translateX(-20%);
+            width: 240px;
+            height: 110px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.75;
+            background-image: url('https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: drop-shadow(0 8px 18px rgba(6, 78, 59, 0.18));
+        }
+
+        /* Ảnh nền bên trong khối Hero Banner */
+        .hero-rice-bg {
+            background-color: #064e3b;
+            background-image:
+                linear-gradient(
+                    110deg,
+                    rgba(4, 62, 46, 0.88) 0%,
+                    rgba(6, 78, 59, 0.72) 55%,
+                    rgba(10, 64, 47, 0.82) 100%
+                ),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
         @keyframes heroReveal {
             0% {
                 opacity: 0;
@@ -168,6 +218,15 @@
             left: 140%;
         }
 
+        @media (max-width: 1024px) {
+            body.page-rice-field-bg {
+                background-attachment: scroll;
+            }
+            .field-drone-backdrop {
+                display: none;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .hero-animate,
             .wheat-float,
@@ -185,15 +244,18 @@
         }
     </style>
 </head>
-<body class="bg-luaBgKem min-h-screen text-gray-800 font-sans flex flex-col">
+<body class="page-rice-field-bg bg-luaBgKem min-h-screen text-gray-800 font-sans flex flex-col">
+
+    <!-- Drone nền trên cánh đồng -->
+    <div class="field-drone-backdrop" aria-hidden="true"></div>
 
     <!-- HEADER DÙNG CHUNG -->
-    <header id="site-header" class="bg-white shadow-sm sticky top-0 z-50"></header>
+    <header id="site-header" class="bg-white/95 backdrop-blur-xs shadow-sm sticky top-0 z-50"></header>
 
-    <main class="flex-1">
+    <main class="flex-1 relative z-10">
         <!-- 1. HERO BANNER TỔNG QUAN HỆ THỐNG -->
         <section class="max-w-7xl mx-auto px-4 pt-6 pb-4">
-            <div class="agritech-hero hero-animate relative overflow-hidden rounded-3xl text-white p-7 md:p-12 shadow-xl">
+            <div class="agritech-hero hero-rice-bg hero-animate relative overflow-hidden rounded-3xl text-white p-7 md:p-12 shadow-xl">
                 <div class="wheat-float absolute -right-12 -bottom-12 text-white/5 text-[220px] pointer-events-none select-none">
                     <i class="fa-solid fa-wheat-awn"></i>
                 </div>
@@ -271,7 +333,7 @@
         <!-- 2. 4 PHÂN HỆ CHỨC NĂNG CHÍNH CỦA HỆ THỐNG -->
         <section class="max-w-7xl mx-auto px-4 py-6 reveal-item" data-stagger="90">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <a href="/san-pham.html" class="card-agritech modern-lift p-5 group">
+                <a href="/san-pham.html" class="card-agritech modern-lift bg-white/95 backdrop-blur-xs p-5 group">
                     <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-luaGreen group-hover:bg-luaGreen group-hover:text-white group-hover:scale-110 group-hover:-rotate-3 transition duration-300 flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-seedling"></i>
                     </div>
@@ -281,7 +343,7 @@
                     </p>
                 </a>
 
-                <a href="/thue-may.html" class="card-agritech modern-lift p-5 group">
+                <a href="/thue-may.html" class="card-agritech modern-lift bg-white/95 backdrop-blur-xs p-5 group">
                     <div class="w-12 h-12 rounded-2xl bg-amber-50 text-luaYellow group-hover:bg-luaYellow group-hover:text-white group-hover:scale-110 group-hover:-rotate-3 transition duration-300 flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-helicopter"></i>
                     </div>
@@ -291,7 +353,7 @@
                     </p>
                 </a>
 
-                <a href="/su-kien.html" class="card-agritech modern-lift p-5 group">
+                <a href="/su-kien.html" class="card-agritech modern-lift bg-white/95 backdrop-blur-xs p-5 group">
                     <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white group-hover:scale-110 group-hover:-rotate-3 transition duration-300 flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-users-line"></i>
                     </div>
@@ -301,7 +363,7 @@
                     </p>
                 </a>
 
-                <a href="/tu-van.html" class="card-agritech modern-lift p-5 group">
+                <a href="/tu-van.html" class="card-agritech modern-lift bg-white/95 backdrop-blur-xs p-5 group">
                     <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white group-hover:scale-110 group-hover:-rotate-3 transition duration-300 flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-comments"></i>
                     </div>
@@ -317,7 +379,7 @@
         <section class="max-w-7xl mx-auto px-4 py-6 reveal-item">
             <div class="flex items-end justify-between mb-5">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-luaGreen bg-emerald-100/80 px-2.5 py-1 rounded-md">Kho vật tư chính hãng</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-luaGreen bg-emerald-100/90 px-2.5 py-1 rounded-md">Kho vật tư chính hãng</span>
                     <h2 class="text-xl md:text-2xl font-black text-gray-800 mt-2">Sản Phẩm Nông Nghiệp Nổi Bật</h2>
                 </div>
                 <a href="/san-pham.html" class="text-xs md:text-sm font-bold text-luaGreen hover:text-emerald-700 flex items-center gap-1.5 group">
@@ -327,7 +389,7 @@
             </div>
 
             <div id="home-san-pham-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="col-span-4 text-center py-10 text-xs text-gray-400 bg-white rounded-2xl border border-gray-100">
+                <div class="col-span-4 text-center py-10 text-xs text-gray-400 bg-white/95 rounded-2xl border border-gray-100">
                     Đang tải danh sách sản phẩm...
                 </div>
             </div>
@@ -337,7 +399,7 @@
         <section class="max-w-7xl mx-auto px-4 py-6 reveal-item">
             <div class="flex items-end justify-between mb-5">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-1 rounded-md">Cơ giới hóa đồng ruộng</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100/90 px-2.5 py-1 rounded-md">Cơ giới hóa đồng ruộng</span>
                     <h2 class="text-xl md:text-2xl font-black text-gray-800 mt-2">Dịch Vụ Thuê Máy Phổ Biến</h2>
                 </div>
                 <a href="/thue-may.html" class="text-xs md:text-sm font-bold text-luaYellow hover:text-amber-700 flex items-center gap-1.5 group">
@@ -347,7 +409,7 @@
             </div>
 
             <div id="home-thue-may-list" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="col-span-3 text-center py-10 text-xs text-gray-400 bg-white rounded-2xl border border-gray-100">
+                <div class="col-span-3 text-center py-10 text-xs text-gray-400 bg-white/95 rounded-2xl border border-gray-100">
                     Đang tải danh sách thiết bị thuê máy...
                 </div>
             </div>
@@ -355,7 +417,7 @@
 
         <!-- 5. QUY TRÌNH ĐẶT LỊCH & THANH TOÁN QR TỰ ĐỘNG SEPAY -->
         <section class="max-w-7xl mx-auto px-4 py-6 reveal-item">
-            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-gray-100">
+            <div class="bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:p-8 shadow-sm border border-gray-100">
                 <div class="text-center max-w-2xl mx-auto mb-8">
                     <span class="text-xs font-bold uppercase tracking-wider text-luaGreen bg-emerald-50 px-3 py-1 rounded-full">Minh bạch & Tự động hóa</span>
                     <h2 class="text-xl md:text-2xl font-black text-gray-800 mt-2">Quy Trình Đặt Hàng & Giữ Lịch Thông Minh</h2>
@@ -365,25 +427,25 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-5 text-xs">
-                    <div class="modern-lift bg-luaBgKem/70 rounded-2xl p-5 border border-emerald-100/80 hover:border-emerald-300 relative">
+                    <div class="modern-lift bg-luaBgKem/80 rounded-2xl p-5 border border-emerald-100/80 hover:border-emerald-300 relative">
                         <span class="w-7 h-7 rounded-full bg-luaGreen text-white font-black flex items-center justify-center mb-3 shadow-sm">1</span>
                         <h3 class="font-bold text-gray-800 text-sm mb-1">Chọn Vật Tư / Ca Thuê</h3>
                         <p class="text-gray-500 leading-relaxed">Chọn sản phẩm hoặc xem lịch trống từng khung giờ của máy nông nghiệp theo ngày mong muốn.</p>
                     </div>
 
-                    <div class="modern-lift bg-luaBgKem/70 rounded-2xl p-5 border border-emerald-100/80 hover:border-emerald-300 relative">
+                    <div class="modern-lift bg-luaBgKem/80 rounded-2xl p-5 border border-emerald-100/80 hover:border-emerald-300 relative">
                         <span class="w-7 h-7 rounded-full bg-luaGreen text-white font-black flex items-center justify-center mb-3 shadow-sm">2</span>
                         <h3 class="font-bold text-gray-800 text-sm mb-1">Giữ Chỗ 10 Phút & Quét QR</h3>
                         <p class="text-gray-500 leading-relaxed">Hệ thống tạm khóa lịch 10 phút và tạo mã VietQR tự động điền sẵn số tiền cọc 30% + mã đơn.</p>
                     </div>
 
-                    <div class="modern-lift bg-luaBgKem/70 rounded-2xl p-5 border border-emerald-100/80 hover:border-amber-300 relative">
+                    <div class="modern-lift bg-luaBgKem/80 rounded-2xl p-5 border border-emerald-100/80 hover:border-amber-300 relative">
                         <span class="w-7 h-7 rounded-full bg-luaYellow text-white font-black flex items-center justify-center mb-3 shadow-sm">3</span>
                         <h3 class="font-bold text-gray-800 text-sm mb-1">SePay Chốt Đơn Tự Động</h3>
                         <p class="text-gray-500 leading-relaxed">Ngay khi chuyển khoản xong, Webhook SePay tự động xác nhận đơn mà không cần chờ duyệt tay.</p>
                     </div>
 
-                    <div class="modern-lift bg-luaBgKem/70 rounded-2xl p-5 border border-emerald-100/80 hover:border-emerald-300 relative">
+                    <div class="modern-lift bg-luaBgKem/80 rounded-2xl p-5 border border-emerald-100/80 hover:border-emerald-300 relative">
                         <span class="w-7 h-7 rounded-full bg-luaGreen text-white font-black flex items-center justify-center mb-3 shadow-sm">4</span>
                         <h3 class="font-bold text-gray-800 text-sm mb-1">Phục Vụ Tận Ruộng</h3>
                         <p class="text-gray-500 leading-relaxed">Vật tư giao tận nhà, máy xuống đúng đồng ruộng. Thanh toán 70% còn lại khi nghiệm thu.</p>
@@ -395,7 +457,7 @@
         <!-- 6. SỰ KIỆN NHÀ NÔNG SẮP TỚI & KÊNH HỖ TRỢ TRỰC TIẾP -->
         <section class="max-w-7xl mx-auto px-4 pt-4 pb-10 reveal-item">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-gray-100 flex flex-col justify-between">
+                <div class="lg:col-span-7 bg-white/95 backdrop-blur-xs rounded-3xl p-6 shadow-sm border border-gray-100 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <div>
@@ -411,7 +473,7 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-5 modern-lift bg-gradient-to-br from-amber-50 to-emerald-50 rounded-3xl p-6 shadow-sm border border-amber-200/70 flex flex-col justify-between">
+                <div class="lg:col-span-5 modern-lift bg-gradient-to-br from-amber-50/95 to-emerald-50/95 backdrop-blur-xs rounded-3xl p-6 shadow-sm border border-amber-200/70 flex flex-col justify-between">
                     <div class="space-y-3">
                         <div class="w-12 h-12 rounded-2xl bg-luaGreen text-amber-300 flex items-center justify-center text-2xl shadow">
                             <i class="fa-solid fa-headset"></i>
@@ -449,7 +511,7 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-luaGreen text-emerald-100 border-t border-emerald-800">
+    <footer class="bg-luaGreen text-emerald-100 border-t border-emerald-800 relative z-10">
         <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
             <div class="space-y-2">
                 <div class="flex items-center gap-3 bg-white/95 rounded-xl px-2 py-1.5">
@@ -558,7 +620,7 @@
         function renderSanPhamNoiBat(ds) {
             const container = document.getElementById('home-san-pham-list');
             if (!ds || ds.length === 0) {
-                container.innerHTML = `<div class="col-span-4 text-center py-10 text-xs text-gray-400 bg-white rounded-2xl border border-gray-100">Chưa có sản phẩm nào trong kho.</div>`;
+                container.innerHTML = `<div class="col-span-4 text-center py-10 text-xs text-gray-400 bg-white/95 rounded-2xl border border-gray-100">Chưa có sản phẩm nào trong kho.</div>`;
                 return;
             }
 
@@ -577,7 +639,7 @@
                        </div>`;
 
                 return `
-                    <div style="--delay: ${index * 80}ms" onclick="window.location.href='/chi-tiet.html?loai=san-pham&id=${sp.MaSanPham}'" class="dynamic-stagger modern-lift cursor-pointer bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col justify-between group">
+                    <div style="--delay: ${index * 80}ms" onclick="window.location.href='/chi-tiet.html?loai=san-pham&id=${sp.MaSanPham}'" class="dynamic-stagger modern-lift cursor-pointer bg-white/95 backdrop-blur-xs rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col justify-between group">
                         ${imgHtml}
                         <div class="p-4 flex-1 flex flex-col justify-between">
                             <div>
@@ -604,7 +666,7 @@
         function renderThueMayNoiBat(ds) {
             const container = document.getElementById('home-thue-may-list');
             if (!ds || ds.length === 0) {
-                container.innerHTML = `<div class="col-span-3 text-center py-10 text-xs text-gray-400 bg-white rounded-2xl border border-gray-100">Chưa có thiết bị thuê máy nào.</div>`;
+                container.innerHTML = `<div class="col-span-3 text-center py-10 text-xs text-gray-400 bg-white/95 rounded-2xl border border-gray-100">Chưa có thiết bị thuê máy nào.</div>`;
                 return;
             }
 
@@ -622,7 +684,7 @@
                        </div>`;
 
                 return `
-                    <div style="--delay: ${index * 90}ms" onclick="window.location.href='/chi-tiet.html?loai=thue-may&id=${may.MaMay}'" class="dynamic-stagger modern-lift cursor-pointer bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col justify-between group">
+                    <div style="--delay: ${index * 90}ms" onclick="window.location.href='/chi-tiet.html?loai=thue-may&id=${may.MaMay}'" class="dynamic-stagger modern-lift cursor-pointer bg-white/95 backdrop-blur-xs rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col justify-between group">
                         ${imgHtml}
                         <div class="p-5 flex-1 flex flex-col justify-between">
                             <div>
@@ -653,7 +715,7 @@
             }
 
             container.innerHTML = ds.map((sk, index) => `
-                <div style="--delay: ${index * 80}ms" class="dynamic-stagger p-3.5 rounded-2xl bg-luaBgKem/80 border border-gray-100 hover:border-emerald-300 hover:bg-white hover:shadow-sm hover:-translate-y-0.5 transition duration-200 flex items-start justify-between gap-3">
+                <div style="--delay: ${index * 80}ms" class="dynamic-stagger p-3.5 rounded-2xl bg-luaBgKem/85 border border-gray-100 hover:border-emerald-300 hover:bg-white hover:shadow-sm hover:-translate-y-0.5 transition duration-200 flex items-start justify-between gap-3">
                     <div class="space-y-1">
                         <h3 class="font-bold text-gray-800 text-sm">${sk.TieuDe || 'Hội thảo kỹ thuật nhà nông'}</h3>
                         <div class="flex flex-wrap items-center gap-3 text-[11px] text-gray-500">
