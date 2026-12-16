@@ -37,36 +37,32 @@
     </script>
     <script src="thong-bao-ui.js"></script>
     <style>
-        /* Ảnh nền đồng lúa rõ hơn ở phía sau toàn trang */
+        /* Nền đồng lúa phía sau rõ tối đa, không phủ mờ */
         body.page-rice-field-bg {
             position: relative;
-            background-color: #e4efe0;
-            background-image:
-                linear-gradient(
-                    180deg,
-                    rgba(244, 248, 241, 0.18) 0%,
-                    rgba(225, 239, 217, 0.14) 50%,
-                    rgba(244, 246, 238, 0.45) 100%
-                ),
-                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=88');
-            background-size: cover;
-            background-position: center top;
+            background-color: #dcebd6 !important;
+            background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=90') !important;
+            background-size: cover !important;
+            background-position: center top !important;
+            background-repeat: no-repeat !important;
             background-attachment: fixed;
         }
 
-        /* Ảnh nền bên trong khối Hero Banner */
+        /* Khối xanh Hero Banner có ảnh đồng lúa rõ ràng, không bị nang-cap-ui.css đè */
+        .agritech-hero.hero-rice-bg,
         .hero-rice-bg {
-            background-color: #064e3b;
+            background-color: #064e3b !important;
             background-image:
                 linear-gradient(
-                    105deg,
-                    rgba(4, 58, 43, 0.82) 0%,
-                    rgba(6, 78, 59, 0.56) 55%,
-                    rgba(10, 64, 47, 0.72) 100%
+                    100deg,
+                    rgba(4, 58, 43, 0.72) 0%,
+                    rgba(6, 78, 59, 0.42) 52%,
+                    rgba(6, 78, 59, 0.58) 100%
                 ),
-                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=88');
-            background-size: cover;
-            background-position: center;
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=90') !important;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
         }
 
         .section-photo-banner {
@@ -158,9 +154,9 @@
 
         .stat-glass-card:hover {
             transform: translateY(-5px) scale(1.02);
-            background-color: rgba(255, 255, 255, 0.18);
-            border-color: rgba(251, 191, 36, 0.5);
-            box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.38);
+            background-color: rgba(255, 255, 255, 0.22);
+            border-color: rgba(251, 191, 36, 0.6);
+            box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.4);
         }
 
         .modern-lift {
@@ -228,7 +224,7 @@
         }
     </style>
 </head>
-<body class="page-rice-field-bg bg-luaBgKem min-h-screen text-gray-800 font-sans flex flex-col">
+<body class="page-rice-field-bg min-h-screen text-gray-800 font-sans flex flex-col">
 
     <!-- HEADER DÙNG CHUNG -->
     <header id="site-header" class="bg-white/95 backdrop-blur-xs shadow-sm sticky top-0 z-50"></header>
@@ -244,16 +240,16 @@
 
                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-7 space-y-5">
-                        <div class="glass-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold text-amber-300">
+                        <div class="glass-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold text-amber-300 bg-black/25 backdrop-blur-xs">
                             <i class="fa-solid fa-seedling"></i>
                             <span>Nền tảng Nông nghiệp Thông minh Đồng bằng Sông Cửu Long</span>
                         </div>
 
-                        <h1 class="text-2xl sm:text-4xl lg:text-[40px] font-black leading-tight tracking-tight">
+                        <h1 class="text-2xl sm:text-4xl lg:text-[40px] font-black leading-tight tracking-tight drop-shadow-sm">
                             Đồng Hành Cùng Nhà Nông <span class="text-amber-300">Vững Mùa Vàng</span>
                         </h1>
 
-                        <p class="text-sm md:text-base text-emerald-100/95 leading-relaxed max-w-2xl">
+                        <p class="text-sm md:text-base text-emerald-50 leading-relaxed max-w-2xl drop-shadow-xs">
                             Giải pháp trọn gói từ cung ứng phân bón, hạt giống chuẩn chất lượng đến đặt lịch thuê máy cơ giới theo ca minh bạch, hội thảo kỹ thuật và trợ lý AI tư vấn 24/7.
                         </p>
 
@@ -266,7 +262,7 @@
                                 <i class="fa-solid fa-tractor text-luaYellow"></i>
                                 <span>Đặt lịch thuê máy ngay</span>
                             </a>
-                            <a href="/tu-van.html" class="px-4 py-3 rounded-xl border border-white/30 hover:bg-white/10 text-white font-semibold text-xs md:text-sm transition flex items-center gap-2 hover:-translate-y-0.5 active:translate-y-0">
+                            <a href="/tu-van.html" class="px-4 py-3 rounded-xl bg-black/25 border border-white/35 hover:bg-black/35 text-white font-semibold text-xs md:text-sm transition flex items-center gap-2 hover:-translate-y-0.5 active:translate-y-0 backdrop-blur-xs">
                                 <i class="fa-solid fa-robot text-amber-300"></i>
                                 <span>Hỏi Trợ lý AI</span>
                             </a>
@@ -275,36 +271,36 @@
 
                     <!-- Thẻ thống kê trực tiếp từ CSDL -->
                     <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
-                        <div class="stat-glass-card bg-white/12 backdrop-blur-xs border border-white/20 rounded-2xl p-4">
-                            <div class="w-9 h-9 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center mb-2.5">
+                        <div class="stat-glass-card bg-black/25 backdrop-blur-xs border border-white/25 rounded-2xl p-4">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-400/25 text-emerald-300 flex items-center justify-center mb-2.5">
                                 <i class="fa-solid fa-flask-vial"></i>
                             </div>
                             <p id="hero-stat-sp" class="text-2xl font-black text-white">--</p>
-                            <p class="text-xs text-emerald-100/85 mt-0.5">Sản phẩm vật tư sẵn kho</p>
+                            <p class="text-xs text-emerald-50/90 mt-0.5">Sản phẩm vật tư sẵn kho</p>
                         </div>
 
-                        <div class="stat-glass-card bg-white/12 backdrop-blur-xs border border-white/20 rounded-2xl p-4">
-                            <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-2.5">
+                        <div class="stat-glass-card bg-black/25 backdrop-blur-xs border border-white/25 rounded-2xl p-4">
+                            <div class="w-9 h-9 rounded-xl bg-amber-400/25 text-amber-300 flex items-center justify-center mb-2.5">
                                 <i class="fa-solid fa-tractor"></i>
                             </div>
                             <p id="hero-stat-may" class="text-2xl font-black text-white">--</p>
-                            <p class="text-xs text-emerald-100/85 mt-0.5">Thiết bị cơ giới phục vụ</p>
+                            <p class="text-xs text-emerald-50/90 mt-0.5">Thiết bị cơ giới phục vụ</p>
                         </div>
 
-                        <div class="stat-glass-card bg-white/12 backdrop-blur-xs border border-white/20 rounded-2xl p-4">
-                            <div class="w-9 h-9 rounded-xl bg-sky-400/20 text-sky-300 flex items-center justify-center mb-2.5">
+                        <div class="stat-glass-card bg-black/25 backdrop-blur-xs border border-white/25 rounded-2xl p-4">
+                            <div class="w-9 h-9 rounded-xl bg-sky-400/25 text-sky-300 flex items-center justify-center mb-2.5">
                                 <i class="fa-solid fa-calendar-check"></i>
                             </div>
                             <p id="hero-stat-sk" class="text-2xl font-black text-white">--</p>
-                            <p class="text-xs text-emerald-100/85 mt-0.5">Hội thảo & tập huấn</p>
+                            <p class="text-xs text-emerald-50/90 mt-0.5">Hội thảo & tập huấn</p>
                         </div>
 
-                        <div class="stat-glass-card bg-white/12 backdrop-blur-xs border border-white/20 rounded-2xl p-4">
-                            <div class="w-9 h-9 rounded-xl bg-rose-400/20 text-rose-300 flex items-center justify-center mb-2.5">
+                        <div class="stat-glass-card bg-black/25 backdrop-blur-xs border border-white/25 rounded-2xl p-4">
+                            <div class="w-9 h-9 rounded-xl bg-rose-400/25 text-rose-300 flex items-center justify-center mb-2.5">
                                 <i class="fa-solid fa-qrcode"></i>
                             </div>
                             <p class="text-2xl font-black text-amber-300">24/7</p>
-                            <p class="text-xs text-emerald-100/85 mt-0.5">Duyệt cọc QR tự động SePay</p>
+                            <p class="text-xs text-emerald-50/90 mt-0.5">Duyệt cọc QR tự động SePay</p>
                         </div>
                     </div>
                 </div>
@@ -313,15 +309,14 @@
 
         <!-- 2. 4 PHÂN HỆ CHỨC NĂNG CHÍNH CỦA HỆ THỐNG -->
         <section class="max-w-7xl mx-auto px-4 py-6 reveal-item" data-stagger="90">
-            <!-- Dải ảnh minh họa phân hệ -->
-            <div class="section-photo-banner rounded-2xl overflow-hidden mb-4 h-28 relative shadow-sm border border-white/60"
-                 style="background-image: linear-gradient(90deg, rgba(6,78,59,0.82), rgba(6,78,59,0.35)), url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1400&q=80');">
+            <div class="section-photo-banner rounded-2xl overflow-hidden mb-4 h-28 relative shadow-sm border border-white/70"
+                 style="background-image: linear-gradient(90deg, rgba(6,78,59,0.78), rgba(6,78,59,0.28)), url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1400&q=85');">
                 <div class="h-full px-5 flex items-center justify-between text-white">
                     <div>
                         <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Hệ sinh thái Lúa Vàng</span>
                         <p class="text-base md:text-lg font-black">4 Phân Hệ Hỗ Trợ Trọn Vẹn Mùa Vụ</p>
                     </div>
-                    <span class="hidden sm:inline-flex items-center gap-1.5 text-xs bg-white/15 px-3 py-1.5 rounded-full backdrop-blur-xs">
+                    <span class="hidden sm:inline-flex items-center gap-1.5 text-xs bg-black/25 px-3 py-1.5 rounded-full backdrop-blur-xs">
                         <i class="fa-solid fa-tractor text-amber-300"></i> Vật tư • Cơ giới • Sự kiện • AI
                     </span>
                 </div>
@@ -372,7 +367,7 @@
 
         <!-- 3. SẢN PHẨM VẬT TƯ NỔI BẬT (DỮ LIỆU ĐỘNG TỪ SQL) -->
         <section class="max-w-7xl mx-auto px-4 py-6 reveal-item">
-            <div class="flex items-end justify-between mb-5 bg-white/80 backdrop-blur-xs px-4 py-3 rounded-2xl border border-white/60">
+            <div class="flex items-end justify-between mb-5 bg-white/85 backdrop-blur-xs px-4 py-3 rounded-2xl border border-white/70">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-wider text-luaGreen bg-emerald-100 px-2.5 py-1 rounded-md">Kho vật tư chính hãng</span>
                     <h2 class="text-xl md:text-2xl font-black text-gray-800 mt-1.5">Sản Phẩm Nông Nghiệp Nổi Bật</h2>
@@ -392,7 +387,7 @@
 
         <!-- 4. DỊCH VỤ THUÊ MÁY NÔNG NGHIỆP (DỮ LIỆU ĐỘNG TỪ SQL) -->
         <section class="max-w-7xl mx-auto px-4 py-6 reveal-item">
-            <div class="flex items-end justify-between mb-5 bg-white/80 backdrop-blur-xs px-4 py-3 rounded-2xl border border-white/60">
+            <div class="flex items-end justify-between mb-5 bg-white/85 backdrop-blur-xs px-4 py-3 rounded-2xl border border-white/70">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-1 rounded-md">Cơ giới hóa đồng ruộng</span>
                     <h2 class="text-xl md:text-2xl font-black text-gray-800 mt-1.5">Dịch Vụ Thuê Máy Phổ Biến</h2>
@@ -413,9 +408,8 @@
         <!-- 5. QUY TRÌNH ĐẶT LỊCH & THANH TOÁN QR TỰ ĐỘNG SEPAY -->
         <section class="max-w-7xl mx-auto px-4 py-6 reveal-item">
             <div class="bg-white/95 backdrop-blur-xs rounded-3xl overflow-hidden shadow-sm border border-gray-100">
-                <!-- Banner ảnh minh họa quy trình -->
                 <div class="section-photo-banner h-36 relative"
-                     style="background-image: linear-gradient(180deg, rgba(6,78,59,0.55), rgba(6,78,59,0.85)), url('https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=1600&q=80');">
+                     style="background-image: linear-gradient(180deg, rgba(6,78,59,0.45), rgba(6,78,59,0.82)), url('https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=1600&q=85');">
                     <div class="h-full px-6 flex flex-col justify-end pb-4 text-white">
                         <span class="w-fit text-[11px] font-bold uppercase tracking-wider text-amber-300 bg-black/30 px-2.5 py-0.5 rounded-full">Minh bạch & Tự động hóa</span>
                         <h2 class="text-xl md:text-2xl font-black mt-1">Quy Trình Đặt Hàng & Giữ Lịch Thông Minh</h2>
@@ -462,7 +456,7 @@
                 <div class="lg:col-span-7 bg-white/95 backdrop-blur-xs rounded-3xl overflow-hidden shadow-sm border border-gray-100 flex flex-col justify-between">
                     <div>
                         <div class="section-photo-banner h-28 relative"
-                             style="background-image: linear-gradient(90deg, rgba(6,78,59,0.85), rgba(37,99,235,0.45)), url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1200&q=80');">
+                             style="background-image: linear-gradient(90deg, rgba(6,78,59,0.8), rgba(37,99,235,0.4)), url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1200&q=85');">
                             <div class="h-full px-6 flex items-center justify-between text-white">
                                 <div>
                                     <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Chuyển giao kỹ thuật</span>
@@ -481,7 +475,7 @@
                 <div class="lg:col-span-5 modern-lift bg-white/95 backdrop-blur-xs rounded-3xl overflow-hidden shadow-sm border border-amber-200/70 flex flex-col justify-between">
                     <div>
                         <div class="section-photo-banner h-28 relative"
-                             style="background-image: linear-gradient(180deg, rgba(6,78,59,0.5), rgba(6,78,59,0.88)), url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1000&q=80');">
+                             style="background-image: linear-gradient(180deg, rgba(6,78,59,0.45), rgba(6,78,59,0.85)), url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1000&q=85');">
                             <div class="h-full px-6 flex items-end pb-3.5 text-white">
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-xl bg-amber-400 text-luaGreen flex items-center justify-center text-lg shadow">
