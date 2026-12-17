@@ -23,15 +23,151 @@
         }
     </script>
     <script src="thong-bao-ui.js"></script>
+    <style>
+        :root {
+            --lua-forest: #064e3b;
+            --lua-leaf: #10b981;
+            --lua-husk: #f4f6ee;
+            --lua-amber: #d97706;
+            --lua-border: rgba(6, 78, 59, 0.1);
+            --lua-shadow: 0 8px 30px rgba(6, 78, 59, 0.08);
+            --lua-shadow-hover: 0 20px 40px rgba(6, 78, 59, 0.16);
+        }
+        html { scroll-behavior: smooth; }
+        body.page-rice-field-bg {
+            background-color: #cfe6d8 !important;
+            background-image:
+                linear-gradient(180deg, rgba(6, 78, 59, 0.28), rgba(13, 148, 136, 0.22) 48%, rgba(6, 95, 70, 0.36)),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=90') !important;
+            background-size: cover !important;
+            background-position: center top !important;
+            background-repeat: no-repeat !important;
+            background-attachment: fixed;
+        }
+        .hero-rice-bg {
+            background-color: #064e3b !important;
+            background-image:
+                linear-gradient(105deg, rgba(3, 46, 35, 0.84), rgba(6, 78, 59, 0.54) 55%, rgba(4, 95, 70, 0.72)),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=90') !important;
+            background-size: cover !important;
+            background-position: center !important;
+        }
+        .eco-card {
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.96), rgba(236, 253, 245, 0.94));
+            border: 1px solid rgba(167, 243, 208, 0.85);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+        .eco-card-soft {
+            background: linear-gradient(180deg, rgba(240, 253, 244, 0.96), rgba(220, 252, 231, 0.88));
+            border: 1px solid rgba(134, 239, 172, 0.75);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+        @keyframes heroReveal {
+            from { transform: translateY(22px) scale(0.985); }
+            to { transform: translateY(0) scale(1); }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-9px) rotate(2deg); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.45; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.12); }
+        }
+        @keyframes cardEnter {
+            from { transform: translateY(20px); }
+            to { transform: translateY(0); }
+        }
+        .hero-animate { animation: heroReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .wheat-float { animation: floatSlow 6s ease-in-out infinite; }
+        .glow-pulse { animation: pulseGlow 4.5s ease-in-out infinite; }
+        .reveal-item { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s ease; }
+        .reveal-item.is-visible { opacity: 1; transform: none; }
+        .dynamic-stagger { opacity: 1; animation: cardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--delay, 0ms); }
+        .cart-intro h1, .cart-intro p, .cart-intro strong { color: #fff; }
+        .modern-lift,
+        .card-agritech,
+        #list-san-pham-gio > div,
+        #list-san-pham-da-dat > div,
+        #list-thue-may-gio > div,
+        #list-thue-may-da-dat > div,
+        #list-su-kien > div {
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease;
+        }
+        #list-san-pham-gio > div:hover,
+        #list-san-pham-da-dat > div:hover,
+        #list-thue-may-gio > div:hover,
+        #list-thue-may-da-dat > div:hover,
+        #list-su-kien > div:hover,
+        .modern-lift:hover,
+        .card-agritech:hover {
+            transform: translateY(-4px);
+            border-color: rgba(16, 185, 129, 0.48);
+            box-shadow: var(--lua-shadow-hover);
+        }
+        .modern-lift:active { transform: translateY(-2px) scale(0.99); }
+        .shine-btn { position: relative; overflow: hidden; }
+        .shine-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+            transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+        .shine-btn:hover::after { left: 140%; }
+        main > .grid.grid-cols-3 {
+            padding: 0.375rem;
+            background: rgba(6, 78, 59, 0.06);
+            border: 1px solid rgba(6, 78, 59, 0.1);
+            border-radius: 1.25rem;
+        }
+        #modal-qr-gio-hang > div {
+            border-color: rgba(6, 78, 59, 0.12);
+            border-radius: 1.5rem;
+            box-shadow: 0 28px 80px rgba(6, 78, 59, 0.24);
+        }
+        #modal-qr-gio-hang > div > div:first-child {
+            background-image: linear-gradient(110deg, #064e3b, #047857);
+        }
+        #gh-qr-img { border-radius: 1rem; }
+        input, select, textarea {
+            transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: rgba(16, 185, 129, 0.65);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+        }
+        button, a { -webkit-tap-highlight-color: transparent; }
+        button:active { transform: scale(0.97); }
+        @media (max-width: 1024px) {
+            body.page-rice-field-bg { background-attachment: scroll; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal-item, .dynamic-stagger { opacity: 1 !important; transform: none !important; }
+        }
+    </style>
 </head>
-<body class="bg-luaBgKem min-h-screen text-gray-800 font-sans">
+<body class="bg-luaBgKem page-rice-field-bg min-h-screen text-gray-800 font-sans">
 
     <!-- HEADER DÙNG CHUNG -->
     <header id="site-header" class="bg-white shadow-sm sticky top-0 z-50"></header>
 
     <main class="max-w-6xl mx-auto px-4 py-8">
         <!-- THÔNG TIN CHỦ GIỎ HÀNG -->
-        <div class="card-agritech p-6 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="cart-intro hero-rice-bg p-6 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-3xl border border-emerald-300/30 shadow-xl">
             <div class="flex items-center space-x-4">
                 <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-luaGreen flex items-center justify-center text-xl">
                     <i class="fa-solid fa-basket-shopping"></i>
