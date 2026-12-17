@@ -23,8 +23,158 @@
         }
     </script>
     <script src="thong-bao-ui.js"></script>
+    <style>
+        :root {
+            --lua-forest: #064e3b;
+            --lua-leaf: #10b981;
+            --lua-husk: #f4f6ee;
+            --lua-amber: #d97706;
+            --lua-shadow: 0 12px 34px rgba(6, 78, 59, 0.1);
+            --lua-shadow-hover: 0 22px 48px rgba(6, 78, 59, 0.18);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body.page-rice-field-bg {
+            background-color: #cfe6d8 !important;
+            background-image:
+                linear-gradient(180deg, rgba(6, 78, 59, 0.28), rgba(13, 148, 136, 0.22) 48%, rgba(6, 95, 70, 0.36)),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=90') !important;
+            background-size: cover !important;
+            background-position: center top !important;
+            background-repeat: no-repeat !important;
+            background-attachment: fixed;
+        }
+
+        .hero-rice-bg {
+            background-color: #064e3b !important;
+            background-image:
+                linear-gradient(105deg, rgba(3, 46, 35, 0.88), rgba(6, 78, 59, 0.62) 55%, rgba(4, 95, 70, 0.78)),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=90') !important;
+            background-size: cover !important;
+            background-position: center !important;
+        }
+
+        .eco-card {
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.96), rgba(236, 253, 245, 0.94));
+            border: 1px solid rgba(167, 243, 208, 0.85);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+
+        .eco-card-soft {
+            background: linear-gradient(180deg, rgba(240, 253, 244, 0.96), rgba(220, 252, 231, 0.88));
+            border: 1px solid rgba(134, 239, 172, 0.75);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+
+        @keyframes heroReveal {
+            from { transform: translateY(22px) scale(0.985); }
+            to { transform: translateY(0) scale(1); }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-9px) rotate(2deg); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.45; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.12); }
+        }
+        @keyframes cardEnter {
+            from { transform: translateY(20px); }
+            to { transform: translateY(0); }
+        }
+
+        .hero-animate { animation: heroReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .wheat-float { animation: floatSlow 6s ease-in-out infinite; }
+        .glow-pulse { animation: pulseGlow 4.5s ease-in-out infinite; }
+        .reveal-item { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s ease; }
+        .reveal-item.is-visible { opacity: 1; transform: none; }
+        .dynamic-stagger { opacity: 1; animation: cardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--delay, 0ms); }
+
+        main > .card-agritech {
+            overflow: hidden;
+            border: 1px solid rgba(167, 243, 208, 0.8);
+            border-radius: 1.5rem;
+            box-shadow: var(--lua-shadow);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+        }
+
+        main > .card-agritech > .text-center {
+            margin: -2rem -2rem 1.5rem;
+            padding: 2rem 1.25rem 1.5rem;
+            border-radius: 1.5rem 1.5rem 1rem 1rem;
+            background-image:
+                linear-gradient(110deg, rgba(3, 46, 35, 0.92), rgba(6, 78, 59, 0.72) 58%, rgba(13, 148, 136, 0.65)),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=90');
+            background-size: cover;
+            background-position: center;
+        }
+
+        main > .card-agritech > .text-center h1,
+        main > .card-agritech > .text-center p,
+        main > .card-agritech > .text-center .text-xl {
+            color: #fff !important;
+        }
+
+        main > .card-agritech > .text-center p {
+            color: rgba(236, 253, 245, 0.88) !important;
+        }
+
+        main > .card-agritech > .text-center img {
+            padding: 4px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+        }
+
+        input, select, textarea {
+            background-color: rgba(249, 250, 251, 0.84);
+            border: 1px solid rgba(6, 78, 59, 0.15);
+            transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            background-color: #fff;
+            border-color: rgba(16, 185, 129, 0.7);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
+        }
+
+        button, a { -webkit-tap-highlight-color: transparent; }
+        button[type="submit"] {
+            transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+        }
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(6, 78, 59, 0.2);
+        }
+        button[type="submit"]:active { transform: scale(0.97); }
+
+        @media (max-width: 1024px) {
+            body.page-rice-field-bg { background-attachment: scroll; }
+        }
+        @media (max-width: 480px) {
+            main { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+            main > .card-agritech { padding: 1.25rem !important; }
+            main > .card-agritech > .text-center {
+                margin: -1.25rem -1.25rem 1.25rem;
+                padding: 1.5rem 0.85rem 1.25rem;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal-item, .dynamic-stagger { opacity: 1 !important; transform: none !important; }
+        }
+    </style>
 </head>
-<body class="bg-luaBgKem min-h-screen text-gray-800 font-sans">
+<body class="bg-luaBgKem page-rice-field-bg min-h-screen text-gray-800 font-sans">
 
     <!-- HEADER DÙNG CHUNG -->
     <header id="site-header" class="bg-white shadow-sm sticky top-0 z-50"></header>
