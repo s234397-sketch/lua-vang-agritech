@@ -26,6 +26,167 @@
         }
     </script>
     <script src="thong-bao-ui.js"></script>
+    <style>
+        :root {
+            --lua-forest: #064e3b;
+            --lua-leaf: #10b981;
+            --lua-teal: #0d9488;
+            --lua-husk: #f4f6ee;
+            --lua-amber: #d97706;
+            --lua-border: rgba(6, 78, 59, 0.1);
+            --lua-shadow: 0 8px 26px rgba(6, 78, 59, 0.07);
+            --lua-shadow-hover: 0 18px 34px rgba(6, 78, 59, 0.13);
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            --lua-forest: #064e3b;
+            --lua-leaf: #10b981;
+            --lua-teal: #0d9488;
+            --lua-husk: #f4f6ee;
+            --lua-amber: #d97706;
+            --lua-border: rgba(6, 78, 59, 0.1);
+            --lua-shadow: 0 8px 26px rgba(6, 78, 59, 0.07);
+            --lua-shadow-hover: 0 18px 34px rgba(6, 78, 59, 0.13);
+            background:
+                radial-gradient(circle at 94% 4%, rgba(16, 185, 129, 0.09), transparent 26%),
+                linear-gradient(160deg, #f6faf7 0%, #edf7f1 54%, #e7f3eb 100%) !important;
+        }
+
+        .eco-card {
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.98), rgba(236, 253, 245, 0.95));
+            border: 1px solid rgba(167, 243, 208, 0.78);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+
+        .eco-card-soft {
+            background: linear-gradient(180deg, rgba(240, 253, 244, 0.96), rgba(220, 252, 231, 0.88));
+            border: 1px solid rgba(134, 239, 172, 0.7);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes heroReveal {
+            from { transform: translateY(18px) scale(0.99); }
+            to { transform: translateY(0) scale(1); }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-7px) rotate(1deg); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.45; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+        @keyframes cardEnter {
+            from { transform: translateY(12px); }
+            to { transform: translateY(0); }
+        }
+
+        .hero-animate { animation: heroReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .wheat-float { animation: floatSlow 6s ease-in-out infinite; }
+        .glow-pulse { animation: pulseGlow 4.5s ease-in-out infinite; }
+        .reveal-item { opacity: 1; transform: none; }
+        .reveal-item.is-visible { opacity: 1; transform: none; }
+        .dynamic-stagger { opacity: 1; animation: cardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+        main > .admin-filter-panel {
+            background: linear-gradient(140deg, rgba(255, 255, 255, 0.98), rgba(236, 253, 245, 0.94));
+            border-color: rgba(16, 185, 129, 0.16);
+            box-shadow: var(--lua-shadow);
+        }
+
+        .admin-kpi-card,
+        main > .grid > .bg-white,
+        main > section.bg-white {
+            border-color: var(--lua-border);
+            box-shadow: var(--lua-shadow);
+            transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+        }
+
+        .admin-kpi-card:hover,
+        main > .grid > .bg-white:hover,
+        main > section.bg-white:hover {
+            transform: translateY(-3px);
+            border-color: rgba(16, 185, 129, 0.28);
+            box-shadow: var(--lua-shadow-hover);
+        }
+
+        main table {
+            min-width: 650px;
+            background: rgba(255, 255, 255, 0.96);
+        }
+
+        main table thead,
+        main table thead tr {
+            color: var(--lua-forest) !important;
+            background: #ecfdf5 !important;
+        }
+
+        main table tbody tr {
+            transition: background-color 160ms ease;
+        }
+
+        main table tbody tr:hover {
+            background-color: rgba(16, 185, 129, 0.05);
+        }
+
+        #chart-doanh-thu,
+        #chart-co-cau {
+            max-width: 100%;
+        }
+
+        main input, main select {
+            border-color: rgba(6, 78, 59, 0.14);
+            transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        main input:focus, main select:focus {
+            background-color: #fff;
+            border-color: rgba(16, 185, 129, 0.68);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
+        }
+
+        .mode-btn {
+            transition: transform 180ms ease, color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        .mode-btn:hover { transform: translateY(-1px); }
+        .mode-btn.bg-luaGreen {
+            background: linear-gradient(120deg, #064e3b, #047857) !important;
+            box-shadow: 0 5px 14px rgba(6, 78, 59, 0.16);
+        }
+
+        button, a { -webkit-tap-highlight-color: transparent; }
+        button:active { transform: scale(0.97); }
+
+        @media (max-width: 640px) {
+            main.max-w-7xl { padding-top: 1rem; padding-bottom: 1.5rem; }
+            main > .admin-filter-panel { padding: 1rem; }
+            .admin-filter-panel .inline-flex {
+                display: flex;
+                flex-wrap: wrap;
+                width: 100%;
+            }
+            .admin-filter-panel .mode-btn { flex: 1 1 4rem; }
+            .admin-filter-panel #wrap-filter-thang { flex: 1; }
+            main table { min-width: 620px; }
+            main > .grid > .bg-white,
+            main > section.bg-white { min-width: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal-item, .dynamic-stagger { opacity: 1 !important; transform: none !important; }
+        }
+    </style>
 </head>
 <body class="bg-luaBgKem min-h-screen text-gray-800 font-sans">
 
