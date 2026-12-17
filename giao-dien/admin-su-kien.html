@@ -23,6 +23,160 @@
         }
     </script>
     <script src="thong-bao-ui.js"></script>
+    <style>
+        :root {
+            --lua-forest: #064e3b;
+            --lua-leaf: #10b981;
+            --lua-teal: #0d9488;
+            --lua-husk: #f4f6ee;
+            --lua-amber: #d97706;
+            --lua-border: rgba(6, 78, 59, 0.1);
+            --lua-shadow: 0 8px 26px rgba(6, 78, 59, 0.08);
+            --lua-shadow-hover: 0 18px 34px rgba(6, 78, 59, 0.15);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            --lua-forest: #064e3b;
+            --lua-leaf: #10b981;
+            --lua-teal: #0d9488;
+            --lua-husk: #f4f6ee;
+            --lua-amber: #d97706;
+            --lua-border: rgba(6, 78, 59, 0.1);
+            --lua-shadow: 0 8px 26px rgba(6, 78, 59, 0.08);
+            --lua-shadow-hover: 0 18px 34px rgba(6, 78, 59, 0.15);
+            background:
+                radial-gradient(circle at 94% 4%, rgba(16, 185, 129, 0.1), transparent 25%),
+                linear-gradient(155deg, #f7fbf8 0%, #edf7f1 56%, #e8f4ec 100%) !important;
+        }
+
+        .eco-card {
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.98), rgba(236, 253, 245, 0.95));
+            border: 1px solid rgba(167, 243, 208, 0.78);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+
+        .eco-card-soft {
+            background: linear-gradient(180deg, rgba(240, 253, 244, 0.96), rgba(220, 252, 231, 0.88));
+            border: 1px solid rgba(134, 239, 172, 0.7);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes adminCardIn {
+            from { transform: translateY(10px); }
+            to { transform: translateY(0); }
+        }
+
+        main.max-w-6xl > div:first-child {
+            padding: clamp(1rem, 3vw, 1.5rem);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 1.35rem;
+            background: linear-gradient(120deg, #064e3b 0%, #065f46 58%, #0d9488 100%);
+            box-shadow: 0 18px 38px rgba(6, 78, 59, 0.18);
+        }
+
+        main.max-w-6xl > div:first-child h1 { color: #fff !important; }
+        main.max-w-6xl > div:first-child p { color: rgba(236, 253, 245, 0.86); }
+
+        main.max-w-6xl > div:first-child > button {
+            color: #064e3b !important;
+            background: linear-gradient(120deg, #d97706, #f59e0b) !important;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow: 0 8px 18px rgba(69, 26, 3, 0.22);
+            transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+        }
+
+        main.max-w-6xl > div:first-child > button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 12px 24px rgba(69, 26, 3, 0.28);
+        }
+
+        #danh-sach-su-kien-container > div {
+            border: 1px solid var(--lua-border);
+            border-radius: 1.25rem;
+            box-shadow: var(--lua-shadow);
+            transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+            animation: adminCardIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        #danh-sach-su-kien-container > div:hover {
+            transform: translateY(-3px);
+            border-color: rgba(16, 185, 129, 0.34);
+            box-shadow: var(--lua-shadow-hover);
+        }
+
+        #danh-sach-su-kien-container > div > div:first-child {
+            color: #fff;
+            background: linear-gradient(115deg, #064e3b, #065f46 65%, #0d9488) !important;
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        #danh-sach-su-kien-container > div > div:first-child h2 { color: #fff; }
+        #danh-sach-su-kien-container > div > div:first-child h3 { color: #d1fae5; }
+        #danh-sach-su-kien-container > div > div:first-child button { transition: transform 180ms ease, filter 180ms ease; }
+        #danh-sach-su-kien-container > div > div:first-child button:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+        #danh-sach-su-kien-container > div > div:last-child {
+            background: linear-gradient(180deg, rgba(248, 252, 249, 0.98), rgba(236, 253, 245, 0.72));
+        }
+
+        #danh-sach-su-kien-container .overflow-x-auto {
+            border-color: rgba(6, 78, 59, 0.1);
+            background: rgba(255, 255, 255, 0.82);
+        }
+
+        main table { min-width: 680px; background: rgba(255, 255, 255, 0.96); }
+        main table thead, main table thead tr { color: var(--lua-forest) !important; background: #ecfdf5 !important; }
+        main table thead th { border-bottom-color: rgba(16, 185, 129, 0.2) !important; }
+        main table tbody tr { transition: background-color 160ms ease; }
+        main table tbody tr:hover { background-color: rgba(16, 185, 129, 0.055); }
+
+        #modalSuKien {
+            background: rgba(3, 35, 27, 0.62);
+            -webkit-backdrop-filter: blur(7px);
+            backdrop-filter: blur(7px);
+        }
+
+        #modalSuKien > div {
+            max-height: min(90vh, 900px);
+            max-height: min(90dvh, 900px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            border: 1px solid rgba(167, 243, 208, 0.5);
+            background: linear-gradient(165deg, #fff 0%, #f0fdf4 100%);
+            box-shadow: 0 28px 80px rgba(3, 35, 27, 0.32);
+        }
+
+        #modalSuKien.flex > div { animation: adminCardIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+        #modalSuKien input, #modalSuKien textarea { transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease; }
+        #modalSuKien input:focus, #modalSuKien textarea:focus {
+            border-color: #10b981 !important;
+            outline: none;
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16) !important;
+        }
+
+        main img { max-width: 100%; height: auto; object-fit: cover; }
+        main button { transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease; }
+        main button:active { transform: scale(0.97); }
+
+        @media (max-width: 640px) {
+            main.max-w-6xl { padding-top: 1.25rem; padding-bottom: 1.5rem; }
+            main.max-w-6xl > div:first-child { border-radius: 1.1rem; }
+            #danh-sach-su-kien-container > div > div:first-child { padding: 1rem; }
+            #danh-sach-su-kien-container > div > div:first-child > div:last-child { flex-wrap: wrap; }
+            #danh-sach-su-kien-container > div > div:last-child { padding: 1rem; }
+            main table { min-width: 620px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
 </head>
 <body class="bg-luaBgKem min-h-screen text-gray-800 font-sans">
 
