@@ -7,25 +7,37 @@
         .lv-notice-backdrop {
             position: fixed;
             inset: 0;
-            z-index: 9999;
+            z-index: 10000;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 1rem;
-            background: rgba(15, 23, 42, 0.45);
-            -webkit-backdrop-filter: blur(3px);
-            backdrop-filter: blur(3px);
+            overflow-y: auto;
+            padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+            background: rgba(3, 35, 27, 0.48);
+            -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(5px);
+            overscroll-behavior: contain;
         }
         .lv-notice-card {
-            width: 92%;
+            box-sizing: border-box;
+            width: min(100%, 28rem);
             max-width: 28rem;
+            max-height: calc(100vh - 2rem);
+            max-height: calc(100dvh - 2rem);
+            overflow-y: auto;
             padding: 1.5rem;
             color: #1f2937;
-            background: #fff;
-            border: 1px solid rgba(6, 78, 59, 0.15);
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.98), rgba(236, 253, 245, 0.96));
+            border: 1px solid rgba(167, 243, 208, 0.78);
             border-radius: 1.5rem;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.28);
+            box-shadow: 0 25px 60px -16px rgba(3, 35, 27, 0.38);
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+            overscroll-behavior: contain;
             animation: lv-notice-pop 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+        .lv-notice-card > div:first-child {
+            border: 1px solid rgba(6, 78, 59, 0.08);
         }
         .lv-notice-message {
             white-space: pre-line;
@@ -33,11 +45,13 @@
         }
         .lv-notice-actions {
             display: flex;
+            flex-wrap: wrap;
             justify-content: flex-end;
             gap: 0.75rem;
             margin-top: 1.5rem;
         }
         .lv-notice-button {
+            box-sizing: border-box;
             min-width: 6rem;
             padding: 0.625rem 1.5rem;
             border: 0;
@@ -45,7 +59,13 @@
             font: inherit;
             font-weight: 600;
             cursor: pointer;
-            transition: background-color 160ms ease, transform 160ms ease;
+            transition: background-color 160ms ease, scale 160ms ease;
+        }
+        .lv-notice-button:hover {
+            scale: 1.02;
+        }
+        .lv-notice-button:active {
+            scale: 0.97;
         }
         .lv-notice-button:focus-visible {
             outline: 3px solid rgba(16, 185, 129, 0.35);
@@ -53,24 +73,27 @@
         }
         .lv-notice-primary {
             color: #fff;
-            background: #064e3b;
+            background: linear-gradient(120deg, #064e3b, #047857);
+            box-shadow: 0 6px 16px rgba(6, 78, 59, 0.18);
         }
         .lv-notice-primary:hover {
-            background: #047857;
+            background: linear-gradient(120deg, #065f46, #059669);
         }
         .lv-notice-danger {
             color: #fff;
-            background: #dc2626;
+            background: linear-gradient(120deg, #b91c1c, #dc2626);
+            box-shadow: 0 6px 16px rgba(153, 27, 27, 0.18);
         }
         .lv-notice-danger:hover {
-            background: #b91c1c;
+            background: linear-gradient(120deg, #991b1b, #b91c1c);
         }
         .lv-notice-cancel {
-            color: #374151;
-            background: #e5e7eb;
+            color: #064e3b;
+            background: rgba(209, 250, 229, 0.78);
+            border: 1px solid rgba(6, 78, 59, 0.12);
         }
         .lv-notice-cancel:hover {
-            background: #d1d5db;
+            background: #a7f3d0;
         }
         @keyframes lv-notice-pop {
             0% { opacity: 0; transform: translateY(8px) scale(0.92); }
@@ -79,6 +102,30 @@
         }
         @media (prefers-reduced-motion: reduce) {
             .lv-notice-card { animation: none; }
+            .lv-notice-button { transition: none; }
+            .lv-notice-button:hover,
+            .lv-notice-button:active { scale: none; }
+        }
+        @media (max-width: 480px) {
+            .lv-notice-backdrop {
+                align-items: center;
+                padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+            }
+            .lv-notice-card {
+                width: 100%;
+                max-height: calc(100vh - 1.5rem);
+                max-height: calc(100dvh - 1.5rem);
+                padding: 1.25rem;
+                border-radius: 1.25rem;
+            }
+            .lv-notice-actions {
+                justify-content: flex-start;
+            }
+            .lv-notice-button {
+                flex: 1 1 6rem;
+                min-width: 0;
+                padding: 0.7rem 0.8rem;
+            }
         }
     `;
     document.head.appendChild(style);
