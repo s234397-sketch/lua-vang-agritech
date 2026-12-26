@@ -3,6 +3,7 @@ const { taoLinkVietQR } = require('./sepayController');
 const sepayConfig = require('../cau-hinh/sepay');
 
 const THOI_GIAN_GIU_DON_GIAY = 600; // 10 phút = 600 giây
+const TRANG_THAI_KHOA = 'Đã thanh toán & Hoàn thành';
 
 // Biểu thức SQL luôn lấy đúng thời gian hiện tại theo múi giờ Việt Nam (+07:00)
 const VN_NOW_SQL = `CAST(SWITCHOFFSET(SYSDATETIMEOFFSET(), '+07:00') AS DATETIME2(0))`;
@@ -28,7 +29,6 @@ function formatNgayGioVN(val) {
     return `${map.hour}:${map.minute}:${map.second} ${map.day}/${map.month}/${map.year}`;
 }
 
-// ================= HÀM HỖ TRỢ KIỂM TRA LỊCH THUÊ MÁY =================
 function kiemTraTrungKhungGio(gioA, gioB) {
     if (!gioA || !gioB) return false;
     if (gioA === gioB) return true;
@@ -67,7 +67,6 @@ function taoMaThanhToan() {
     return `${prefix} LV${Math.floor(100000 + Math.random() * 900000)}`;
 }
 
-// ================= TỰ ĐỘNG TRẢ ĐƠN QUÁ HẠN 10 PHÚT VỀ GIỎ HÀNG =================
 async function donDepDonQuaHan10Phut(poolParam = null) {
     try {
         const pool = poolParam || await ketNoiDb();
@@ -119,7 +118,7 @@ async function donDepDonQuaHan10Phut(poolParam = null) {
             }
         }
 
-        const mayQuaHan = await pool.request()
+        await pool.request()
             .input('hanGiay', sql.Int, THOI_GIAN_GIU_DON_GIAY)
             .query(`
                 UPDATE GioHangThueMay
@@ -132,10 +131,6 @@ async function donDepDonQuaHan10Phut(poolParam = null) {
                   AND NgayTao IS NOT NULL
                   AND DATEDIFF(SECOND, NgayTao, ${VN_NOW_SQL}) >= @hanGiay
             `);
-
-        if (spQuaHan.recordset.length > 0 || mayQuaHan.recordset.length > 0) {
-            console.log(`⏱️ [Quá hạn 10 phút] Đã trả ${spQuaHan.recordset.length} đơn SP & ${mayQuaHan.recordset.length} lịch thuê máy về giỏ hàng.`);
-        }
     } catch (err) {
         console.error('Lỗi tự động trả đơn quá hạn 10 phút:', err.message);
     }
@@ -173,7 +168,6 @@ async function kiemTraMayDaBiDat(pool, maMay, ngayThue, khungGio, boQuaMaDatMay 
     return result.recordset.find(row => kiemTraTrungKhungGio(row.KhungGio, khungGio)) || null;
 }
 
-// 1. Lấy toàn bộ 3 mục (Sản phẩm, Thuê máy, Sự kiện) của 1 tài khoản nông dân theo SĐT
 const layGioHang = async (req, res) => {
     const { sdt } = req.params;
     if (!sdt) {
@@ -245,7 +239,6 @@ const layGioHang = async (req, res) => {
                 const thanhTien = Number(item.GiaTien || 0) * Number(item.SoLuong || 0);
                 const tienCoc = Number(item.TienCoc || 0);
                 const conLai = Math.max(0, thanhTien - tienCoc);
-
                 tongCocSP[item.MaThanhToan] = (tongCocSP[item.MaThanhToan] || 0) + tienCoc;
                 tongConLaiSP[item.MaThanhToan] = (tongConLaiSP[item.MaThanhToan] || 0) + conLai;
             }
@@ -255,7 +248,6 @@ const layGioHang = async (req, res) => {
             const tongCocDon = item.MaThanhToan ? (tongCocSP[item.MaThanhToan] || 0) : 0;
             const tongConLaiDon = item.MaThanhToan ? (tongConLaiSP[item.MaThanhToan] || 0) : 0;
             const maThanhToanCOD = item.MaThanhToan ? `${item.MaThanhToan} COD` : '';
-
             return {
                 ...item,
                 NgayThemVN: formatNgayGioVN(item.NgayThem),
@@ -274,7 +266,6 @@ const layGioHang = async (req, res) => {
                 const thanhTien = Number(item.GiaThue || 0) * Number(item.SoCong || 0);
                 const tienCoc = Number(item.TienCoc || 0);
                 const conLai = Math.max(0, thanhTien - tienCoc);
-
                 tongCocMay[item.MaThanhToan] = (tongCocMay[item.MaThanhToan] || 0) + tienCoc;
                 tongConLaiMay[item.MaThanhToan] = (tongConLaiMay[item.MaThanhToan] || 0) + conLai;
             }
@@ -284,7 +275,6 @@ const layGioHang = async (req, res) => {
             const tongCocDon = item.MaThanhToan ? (tongCocMay[item.MaThanhToan] || 0) : 0;
             const tongConLaiDon = item.MaThanhToan ? (tongConLaiMay[item.MaThanhToan] || 0) : 0;
             const maThanhToanCOD = item.MaThanhToan ? `${item.MaThanhToan} COD` : '';
-
             return {
                 ...item,
                 NgayTaoVN: formatNgayGioVN(item.NgayTao),
@@ -316,7 +306,6 @@ const layGioHang = async (req, res) => {
     }
 };
 
-// 2. Thêm sản phẩm vào giỏ hàng HOẶC tạo đơn đặt cọc 30% ngay qua SePay
 const themSanPhamVaoGio = async (req, res) => {
     const { soDienThoai, maSanPham, soLuong, trangThai } = req.body;
     if (!soDienThoai || !maSanPham) {
@@ -400,12 +389,17 @@ const themSanPhamVaoGio = async (req, res) => {
     }
 };
 
-// 3. Cập nhật số lượng sản phẩm trong giỏ
 const capNhatSanPhamGio = async (req, res) => {
     const { maGH, soLuong } = req.body;
     try {
         const pool = await ketNoiDb();
         if (parseInt(soLuong) <= 0) {
+            const chk = await pool.request()
+                .input('id', sql.Int, maGH)
+                .query('SELECT TrangThai FROM GioHangSanPham WHERE MaGH = @id');
+            if (chk.recordset[0]?.TrangThai === TRANG_THAI_KHOA) {
+                return res.status(409).json({ success: false, message: 'Đơn đã thanh toán hoàn thành, đã khóa cứng không thể xóa!' });
+            }
             await pool.request()
                 .input('id', sql.Int, maGH)
                 .query('DELETE FROM GioHangSanPham WHERE MaGH = @id');
@@ -421,10 +415,15 @@ const capNhatSanPhamGio = async (req, res) => {
     }
 };
 
-// 4. Xóa sản phẩm khỏi giỏ / đơn hàng
 const xoaSanPhamGio = async (req, res) => {
     try {
         const pool = await ketNoiDb();
+        const chk = await pool.request()
+            .input('id', sql.Int, req.params.id)
+            .query('SELECT TrangThai FROM GioHangSanPham WHERE MaGH = @id');
+        if (chk.recordset[0]?.TrangThai === TRANG_THAI_KHOA) {
+            return res.status(409).json({ success: false, message: 'Đơn đã thanh toán hoàn thành, đã khóa cứng không thể xóa!' });
+        }
         await pool.request()
             .input('id', sql.Int, req.params.id)
             .query('DELETE FROM GioHangSanPham WHERE MaGH = @id');
@@ -434,7 +433,6 @@ const xoaSanPhamGio = async (req, res) => {
     }
 };
 
-// 5. Nông dân xác nhận đặt mua các sản phẩm đang trong giỏ -> Tạo QR đặt cọc 30% SePay
 const datMuaSanPham = async (req, res) => {
     const { soDienThoai } = req.body;
     try {
@@ -501,7 +499,6 @@ const datMuaSanPham = async (req, res) => {
     }
 };
 
-// 6. API Lấy lịch đã đặt minh bạch của từng máy
 const layLichDaDatMay = async (req, res) => {
     try {
         const maMay = parseInt(req.params.maMay);
@@ -532,10 +529,7 @@ const layLichDaDatMay = async (req, res) => {
 
         result.recordset.forEach(r => {
             if (r.TrangThai === 'Chờ xác nhận') {
-                lichTrongGio.push({
-                    NgayThue: r.NgayThue,
-                    KhungGio: r.KhungGio
-                });
+                lichTrongGio.push({ NgayThue: r.NgayThue, KhungGio: r.KhungGio });
             } else {
                 lichDaDat.push({
                     MaDatMay: r.MaDatMay,
@@ -557,7 +551,6 @@ const layLichDaDatMay = async (req, res) => {
     }
 };
 
-// 7. Thêm dịch vụ thuê máy vào giỏ HOẶC đặt lịch thuê ngay kèm QR cọc 30% SePay
 const themThueMayVaoGio = async (req, res) => {
     const { soDienThoai, maMay, soCong, ngayThue, khungGio, ghiChu, trangThai } = req.body;
     if (!soDienThoai || !maMay) {
@@ -687,12 +680,17 @@ const themThueMayVaoGio = async (req, res) => {
     }
 };
 
-// 8. Cập nhật thông tin thuê máy
 const capNhatThueMayGio = async (req, res) => {
     const { maDatMay, soCong, ngayThue, khungGio, ghiChu } = req.body;
     try {
         const pool = await ketNoiDb();
         if (parseInt(soCong) <= 0) {
+            const chk = await pool.request()
+                .input('id', sql.Int, maDatMay)
+                .query('SELECT TrangThai FROM GioHangThueMay WHERE MaDatMay = @id');
+            if (chk.recordset[0]?.TrangThai === TRANG_THAI_KHOA) {
+                return res.status(409).json({ success: false, message: 'Phiếu thuê đã thanh toán hoàn thành, đã khóa cứng không thể xóa!' });
+            }
             await pool.request()
                 .input('id', sql.Int, maDatMay)
                 .query('DELETE FROM GioHangThueMay WHERE MaDatMay = @id');
@@ -715,10 +713,15 @@ const capNhatThueMayGio = async (req, res) => {
     }
 };
 
-// 9. Xóa / Hủy mục thuê máy
 const xoaThueMayGio = async (req, res) => {
     try {
         const pool = await ketNoiDb();
+        const chk = await pool.request()
+            .input('id', sql.Int, req.params.id)
+            .query('SELECT TrangThai FROM GioHangThueMay WHERE MaDatMay = @id');
+        if (chk.recordset[0]?.TrangThai === TRANG_THAI_KHOA) {
+            return res.status(409).json({ success: false, message: 'Phiếu thuê đã thanh toán hoàn thành, đã khóa cứng không thể xóa!' });
+        }
         await pool.request()
             .input('id', sql.Int, req.params.id)
             .query('DELETE FROM GioHangThueMay WHERE MaDatMay = @id');
@@ -728,7 +731,6 @@ const xoaThueMayGio = async (req, res) => {
     }
 };
 
-// 10. Nông dân xác nhận lịch thuê máy từ giỏ -> Khóa khung giờ & tạo QR cọc 30% SePay
 const xacNhanThueMay = async (req, res) => {
     const { soDienThoai } = req.body;
     try {
@@ -827,9 +829,6 @@ const xacNhanThueMay = async (req, res) => {
     }
 };
 
-// ================= PHẦN DÀNH CHO ADMIN QUẢN LÝ =================
-
-// 11. Admin lấy toàn bộ đơn mua sản phẩm & lịch thuê máy
 const layTatCaDonHangAdmin = async (req, res) => {
     try {
         const pool = await ketNoiDb();
@@ -879,7 +878,6 @@ const layTatCaDonHangAdmin = async (req, res) => {
     }
 };
 
-// 12. Cập nhật trạng thái đơn sản phẩm
 const capNhatTrangThaiDonSP = async (req, res) => {
     const { maGH, trangThai } = req.body;
     if (!maGH || !trangThai) {
@@ -889,6 +887,13 @@ const capNhatTrangThaiDonSP = async (req, res) => {
     try {
         const pool = await ketNoiDb();
         await damBaoCotThanhToan(pool);
+
+        const curSP = await pool.request()
+            .input('id', sql.Int, maGH)
+            .query('SELECT TrangThai FROM GioHangSanPham WHERE MaGH = @id');
+        if (curSP.recordset[0]?.TrangThai === TRANG_THAI_KHOA) {
+            return res.status(409).json({ success: false, message: 'Đơn đã thanh toán hoàn thành, đã khóa cứng không thể chỉnh sửa!' });
+        }
 
         if (trangThai === 'Trong giỏ') {
             const itemRes = await pool.request()
@@ -998,7 +1003,6 @@ const capNhatTrangThaiDonSP = async (req, res) => {
     }
 };
 
-// 13. Admin / Nông dân cập nhật trạng thái đơn thuê máy
 const capNhatTrangThaiDonMay = async (req, res) => {
     const { maDatMay, trangThai } = req.body;
     if (!maDatMay || !trangThai) {
@@ -1008,6 +1012,13 @@ const capNhatTrangThaiDonMay = async (req, res) => {
     try {
         const pool = await ketNoiDb();
         await damBaoCotThanhToan(pool);
+
+        const curMay = await pool.request()
+            .input('id', sql.Int, maDatMay)
+            .query('SELECT TrangThai FROM GioHangThueMay WHERE MaDatMay = @id');
+        if (curMay.recordset[0]?.TrangThai === TRANG_THAI_KHOA) {
+            return res.status(409).json({ success: false, message: 'Phiếu thuê đã thanh toán hoàn thành, đã khóa cứng không thể chỉnh sửa!' });
+        }
 
         if (trangThai === 'Chờ xác nhận') {
             const phieuRes = await pool.request()

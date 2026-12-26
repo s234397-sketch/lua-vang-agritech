@@ -38,36 +38,9 @@
         html { scroll-behavior: smooth; }
 
         body {
-            --lua-forest: #064e3b;
-            --lua-leaf: #10b981;
-            --lua-teal: #0d9488;
-            --lua-husk: #f4f6ee;
-            --lua-amber: #d97706;
-            --lua-border: rgba(6, 78, 59, 0.1);
-            --lua-shadow: 0 8px 26px rgba(6, 78, 59, 0.08);
-            --lua-shadow-hover: 0 18px 34px rgba(6, 78, 59, 0.15);
             background:
                 radial-gradient(circle at 94% 4%, rgba(16, 185, 129, 0.1), transparent 25%),
                 linear-gradient(155deg, #f7fbf8 0%, #edf7f1 56%, #e8f4ec 100%) !important;
-        }
-
-        .eco-card {
-            background: linear-gradient(165deg, rgba(255, 255, 255, 0.98), rgba(236, 253, 245, 0.95));
-            border: 1px solid rgba(167, 243, 208, 0.78);
-            -webkit-backdrop-filter: blur(12px);
-            backdrop-filter: blur(12px);
-        }
-
-        .eco-card-soft {
-            background: linear-gradient(180deg, rgba(240, 253, 244, 0.96), rgba(220, 252, 231, 0.88));
-            border: 1px solid rgba(134, 239, 172, 0.7);
-            -webkit-backdrop-filter: blur(10px);
-            backdrop-filter: blur(10px);
-        }
-
-        @keyframes adminCardIn {
-            from { transform: translateY(10px); }
-            to { transform: translateY(0); }
         }
 
         main > div:first-child {
@@ -86,25 +59,11 @@
             background: linear-gradient(120deg, #d97706, #f59e0b) !important;
             border: 1px solid rgba(255, 255, 255, 0.24);
             box-shadow: 0 8px 18px rgba(69, 26, 3, 0.22);
-            transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
-        }
-
-        main > div:first-child > button:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.05);
-            box-shadow: 0 12px 24px rgba(69, 26, 3, 0.28);
         }
 
         .admin-kpi-card {
             border-color: var(--lua-border);
             box-shadow: var(--lua-shadow);
-            transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
-        }
-
-        .admin-kpi-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(16, 185, 129, 0.34);
-            box-shadow: var(--lua-shadow-hover);
         }
 
         .admin-filter-panel {
@@ -113,79 +72,42 @@
             box-shadow: var(--lua-shadow);
         }
 
-        #btn-tab-sp, #btn-tab-may {
-            transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
-        }
-
-        #btn-tab-sp:hover, #btn-tab-may:hover {
-            transform: translateY(-2px);
-            border-color: rgba(16, 185, 129, 0.38);
-            box-shadow: 0 10px 22px rgba(6, 78, 59, 0.11);
-        }
-
-        #btn-tab-sp.bg-luaGreen, #btn-tab-may.bg-luaGreen {
-            background: linear-gradient(120deg, #064e3b, #047857) !important;
-            box-shadow: 0 8px 20px rgba(6, 78, 59, 0.2);
-        }
-
-        main section {
-            border-color: var(--lua-border);
-            box-shadow: var(--lua-shadow);
-        }
-
-        main section .overflow-x-auto {
-            scrollbar-color: rgba(6, 78, 59, 0.35) rgba(236, 253, 245, 0.8);
-            scrollbar-width: thin;
-        }
-
-        main table { min-width: 1000px; background: rgba(255, 255, 255, 0.97); }
+        main table { min-width: 1060px; background: rgba(255, 255, 255, 0.97); }
         main table thead, main table thead tr { color: var(--lua-forest) !important; background: #ecfdf5 !important; }
         main table thead th { border-bottom-color: rgba(16, 185, 129, 0.2) !important; }
-        main table tbody tr { transition: background-color 160ms ease; }
         main table tbody tr:hover { background-color: rgba(16, 185, 129, 0.055); }
 
-        main input:focus, main select:focus {
-            border-color: #10b981 !important;
-            outline: none;
-            background-color: #fff !important;
-            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16) !important;
-        }
-
-        main img { max-width: 100%; height: auto; object-fit: cover; }
-        main button { transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease; }
-        main button:active { transform: scale(0.97); }
-
-        @media (max-width: 640px) {
-            main.max-w-7xl { padding-top: 1.25rem; padding-bottom: 1.5rem; }
-            main > div:first-child { border-radius: 1.1rem; }
-            main > div:first-child > button { align-self: stretch; justify-content: center; }
-            main .grid.grid-cols-2 { gap: 0.5rem; }
-            #btn-tab-sp, #btn-tab-may { padding: 0.8rem 0.45rem; font-size: 0.72rem; }
-            main > .admin-filter-panel > div:last-child { width: 100%; flex-wrap: wrap; }
-            main > .admin-filter-panel > div:last-child > label { flex: 1 1 100%; }
-            #select-loc-trang-thai { width: 100%; max-width: 100%; min-width: 0; flex: 1 1 100%; }
-            main table { min-width: 920px; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        @media print {
+            body > *:not(#modal-bill) { display: none !important; }
+            #modal-bill {
+                position: static !important;
+                background: #fff !important;
+                padding: 0 !important;
+                display: block !important;
+            }
+            #modal-bill > div {
+                box-shadow: none !important;
+                max-width: 100% !important;
+                max-height: none !important;
+                border-radius: 0 !important;
+            }
+            #modal-bill-toolbar, #modal-bill-footer { display: none !important; }
+            #bill-print-area { overflow: visible !important; padding: 0 !important; }
         }
     </style>
 </head>
 <body class="bg-luaBgKem min-h-screen text-gray-800 font-sans">
 
-    <!-- HEADER DÙNG CHUNG CỦA ADMIN -->
     <header id="site-header" class="bg-white shadow-sm sticky top-0 z-50"></header>
 
     <main class="max-w-7xl mx-auto px-4 py-8">
-        <!-- TIÊU ĐỀ TRANG -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div>
                 <h1 class="text-2xl font-black text-luaGreen uppercase tracking-wide">
                     Quản Lý Thanh Toán, Đơn Hàng & Thuê Máy
                 </h1>
                 <p class="text-sm text-gray-500 mt-1">
-                    Theo dõi và xác nhận thanh toán các đơn vật tư, lịch thuê máy nông nghiệp của bà con nông dân
+                    Theo dõi, xuất bill giao hàng và khóa cứng các đơn đã thanh toán hoàn tất
                 </p>
             </div>
 
@@ -195,7 +117,6 @@
             </button>
         </div>
 
-        <!-- 4 THẺ THỐNG KÊ TỔNG QUAN -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
             <div class="admin-kpi-card bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
                 <div>
@@ -238,7 +159,6 @@
             </div>
         </div>
 
-        <!-- THANH TÌM KIẾM & LỌC TRẠNG THÁI -->
         <div class="admin-filter-panel bg-white p-4 rounded-2xl shadow-sm border border-gray-100 mb-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
             <div class="relative flex-1">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-400 text-sm"></i>
@@ -257,7 +177,6 @@
             </div>
         </div>
 
-        <!-- 2 TAB CHUYỂN ĐỔI -->
         <div class="grid grid-cols-2 gap-3 mb-6">
             <button onclick="chuyenTabAdmin('san-pham')" id="btn-tab-sp" class="bg-luaGreen text-white p-4 rounded-2xl shadow-sm font-bold text-sm flex items-center justify-center space-x-2 transition">
                 <i class="fa-solid fa-seedling"></i>
@@ -272,7 +191,6 @@
             </button>
         </div>
 
-        <!-- BẢNG 1: QUẢN LÝ ĐƠN MUA SẢN PHẨM -->
         <section id="section-don-sp" class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
@@ -285,7 +203,7 @@
                             <th class="py-3.5 px-4 text-right">Thành tiền / Cọc</th>
                             <th class="py-3.5 px-4">Thời gian đặt</th>
                             <th class="py-3.5 px-4">Trạng thái thanh toán</th>
-                            <th class="py-3.5 px-4 text-center">Xóa</th>
+                            <th class="py-3.5 px-4 text-center">Bill / Xóa</th>
                         </tr>
                     </thead>
                     <tbody id="tbody-don-sp" class="divide-y divide-gray-100 text-sm"></tbody>
@@ -293,7 +211,6 @@
             </div>
         </section>
 
-        <!-- BẢNG 2: QUẢN LÝ ĐƠN THUÊ MÁY -->
         <section id="section-don-may" class="hidden bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
@@ -314,9 +231,49 @@
         </section>
     </main>
 
+    <!-- MODAL BILL / PHIẾU GIAO HÀNG -->
+    <div id="modal-bill" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+            <div id="modal-bill-toolbar" class="px-5 py-3.5 bg-luaGreen text-white flex items-center justify-between">
+                <span class="font-bold text-sm"><i class="fa-solid fa-file-invoice mr-2"></i>Hóa Đơn / Phiếu Giao Hàng</span>
+                <button type="button" onclick="dongModalBill()" class="text-emerald-100 hover:text-white text-xl leading-none">&times;</button>
+            </div>
+            <div id="bill-print-area" class="p-6 overflow-y-auto text-sm text-gray-800 space-y-4"></div>
+            <div id="modal-bill-footer" class="px-5 py-3.5 bg-gray-50 border-t flex justify-end gap-2">
+                <button type="button" onclick="dongModalBill()" class="px-4 py-2 rounded-xl border text-xs font-bold text-gray-600 hover:bg-gray-100">Đóng</button>
+                <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-luaGreen text-white text-xs font-bold hover:bg-emerald-900">
+                    <i class="fa-solid fa-print mr-1"></i>In / Lưu PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
+        const TRANG_THAI_KHOA = 'Đã thanh toán & Hoàn thành';
+        const BANK_ID = 'ICB';
+        const ACCOUNT_NO = '101886851153';
+        const ACCOUNT_NAME = 'NGUYEN MINH KHOA';
+
         let dsDonSP = [];
         let dsDonMay = [];
+
+        function escHtml(v) {
+            return String(v ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function fmtVND(n) {
+            return Number(n || 0).toLocaleString('vi-VN') + ' đ';
+        }
+
+        function taoQrCOD(soTien, maTT) {
+            if (!maTT || Number(soTien || 0) <= 0) return '';
+            const addInfo = encodeURIComponent(`${maTT} COD`);
+            return `https://img.vietqr.io/image/${BANK_ID}-${ACCOUNT_NO}-compact2.png?amount=${Math.round(soTien)}&addInfo=${addInfo}&accountName=${encodeURIComponent(ACCOUNT_NAME)}`;
+        }
 
         document.addEventListener('DOMContentLoaded', async function () {
             const rawUser = sessionStorage.getItem('luaVangUser') || localStorage.getItem('luaVangUser');
@@ -358,25 +315,17 @@
             if (tab === 'san-pham') {
                 secSP.classList.remove('hidden');
                 secMay.classList.add('hidden');
-
                 btnSP.classList.add('bg-luaGreen', 'text-white');
                 btnSP.classList.remove('bg-white', 'text-gray-600', 'border', 'border-gray-100');
-                btnSP.querySelector('span:last-child').className = 'bg-white/20 text-white text-xs px-2.5 py-0.5 rounded-full';
-
                 btnMay.classList.remove('bg-luaGreen', 'text-white');
                 btnMay.classList.add('bg-white', 'text-gray-600', 'border', 'border-gray-100');
-                btnMay.querySelector('span:last-child').className = 'bg-gray-100 text-gray-700 text-xs px-2.5 py-0.5 rounded-full';
             } else {
                 secMay.classList.remove('hidden');
                 secSP.classList.add('hidden');
-
                 btnMay.classList.add('bg-luaGreen', 'text-white');
                 btnMay.classList.remove('bg-white', 'text-gray-600', 'border', 'border-gray-100');
-                btnMay.querySelector('span:last-child').className = 'bg-white/20 text-white text-xs px-2.5 py-0.5 rounded-full';
-
                 btnSP.classList.remove('bg-luaGreen', 'text-white');
                 btnSP.classList.add('bg-white', 'text-gray-600', 'border', 'border-gray-100');
-                btnSP.querySelector('span:last-child').className = 'bg-gray-100 text-gray-700 text-xs px-2.5 py-0.5 rounded-full';
             }
         }
 
@@ -404,14 +353,14 @@
 
             let doanhThu = 0;
             dsDonSP.forEach(x => {
-                if (x.TrangThai === 'Đã thanh toán & Hoàn thành') {
+                if (x.TrangThai === TRANG_THAI_KHOA) {
                     doanhThu += Number(x.GiaTien) * Number(x.SoLuong);
                 } else if (['Đã đặt cọc (30%)', 'Đang giao hàng'].includes(x.TrangThai)) {
                     doanhThu += Number(x.TienCoc || 0);
                 }
             });
             dsDonMay.forEach(x => {
-                if (x.TrangThai === 'Đã thanh toán & Hoàn thành') {
+                if (x.TrangThai === TRANG_THAI_KHOA) {
                     doanhThu += Number(x.GiaThue) * Number(x.SoCong);
                 } else if (['Đã đặt cọc (30%)', 'Đang thực hiện', 'Đang thuê / Đã đặt lịch'].includes(x.TrangThai)) {
                     doanhThu += Number(x.TienCoc || 0);
@@ -421,7 +370,7 @@
             document.getElementById('stat-so-don-sp').innerText = spDaDat.length;
             document.getElementById('stat-so-don-may').innerText = mayDaDat.length;
             document.getElementById('stat-cho-xu-ly').innerText = choXuLySP + choXuLyMay;
-            document.getElementById('stat-doanh-thu').innerText = doanhThu.toLocaleString('vi-VN') + ' đ';
+            document.getElementById('stat-doanh-thu').innerText = fmtVND(doanhThu);
         }
 
         function locDanhSachChung(ds, loai) {
@@ -436,7 +385,7 @@
                     if (loai === 'SP' && !['Chờ thanh toán', 'Đã đặt cọc (30%)', 'Đã đặt hàng', 'Đang giao hàng'].includes(item.TrangThai)) return false;
                     if (loai === 'MAY' && !['Chờ thanh toán', 'Đã đặt cọc (30%)', 'Đang thuê / Đã đặt lịch', 'Đang thực hiện'].includes(item.TrangThai)) return false;
                 } else if (boLoc === 'DA_THANH_TOAN') {
-                    if (item.TrangThai !== 'Đã thanh toán & Hoàn thành') return false;
+                    if (item.TrangThai !== TRANG_THAI_KHOA) return false;
                 } else if (boLoc === 'DA_HUY') {
                     if (item.TrangThai !== 'Đã hủy') return false;
                 }
@@ -455,7 +404,7 @@
         }
 
         function mauSelectTrangThai(trangThai) {
-            if (trangThai === 'Đã thanh toán & Hoàn thành') return 'bg-emerald-100 text-emerald-800 border-emerald-300';
+            if (trangThai === TRANG_THAI_KHOA) return 'bg-emerald-100 text-emerald-900 border-emerald-300';
             if (trangThai === 'Đã đặt cọc (30%)') return 'bg-teal-100 text-teal-800 border-teal-300';
             if (trangThai === 'Đã hủy') return 'bg-red-100 text-red-700 border-red-300';
             if (trangThai === 'Đang giao hàng' || trangThai === 'Đang thực hiện') return 'bg-sky-100 text-sky-800 border-sky-300';
@@ -485,58 +434,77 @@
                 'Đã đặt cọc (30%)',
                 'Đã đặt hàng',
                 'Đang giao hàng',
-                'Đã thanh toán & Hoàn thành',
+                TRANG_THAI_KHOA,
                 'Đã hủy',
                 'Trong giỏ'
             ];
 
             tbody.innerHTML = ds.map(sp => {
+                const daKhoa = sp.TrangThai === TRANG_THAI_KHOA;
+                const choPhepBill = ['Đã đặt cọc (30%)', 'Đang giao hàng', TRANG_THAI_KHOA].includes(sp.TrangThai);
                 const thanhTien = Number(sp.GiaTien) * Number(sp.SoLuong);
                 const tienCoc = Number(sp.TienCoc || 0);
-                const conThu = Math.max(0, thanhTien - tienCoc);
-                const thoiGian = sp.NgayThem ? new Date(sp.NgayThem).toLocaleString('vi-VN') : '--';
+                const conThu = daKhoa ? 0 : Math.max(0, thanhTien - tienCoc);
+                const thoiGian = sp.NgayThemVN || (sp.NgayThem ? new Date(sp.NgayThem).toLocaleString('vi-VN') : '--');
                 const selectCls = mauSelectTrangThai(sp.TrangThai);
 
                 const optionsHtml = cacTrangThaiSP.map(tt =>
-                    `<option value="${tt}" ${sp.TrangThai === tt ? 'selected' : ''}>${tt}</option>`
+                    `<option value="${escHtml(tt)}" ${sp.TrangThai === tt ? 'selected' : ''}>${escHtml(tt)}</option>`
                 ).join('');
 
                 const cocBadgeHtml = tienCoc > 0
-                    ? `<span class="block text-[11px] text-teal-700 font-semibold mt-0.5">Cọc 30%: ${tienCoc.toLocaleString('vi-VN')} đ</span>
-                       <span class="block text-[11px] text-gray-500">Còn thu: ${conThu.toLocaleString('vi-VN')} đ</span>`
+                    ? `<span class="block text-[11px] text-teal-700 font-semibold mt-0.5">Cọc 30%: ${fmtVND(tienCoc)}</span>
+                       <span class="block text-[11px] text-gray-500">Còn thu: ${fmtVND(conThu)}</span>`
                     : '';
+
+                const billBtn = choPhepBill
+                    ? `<button onclick="moXuatBill('${escHtml(sp.MaThanhToan || '')}', ${sp.MaGH})" class="bg-emerald-50 hover:bg-emerald-100 text-luaGreen border border-emerald-200 px-2.5 py-1.5 rounded-lg text-xs font-bold" title="Xuất bill giao hàng">
+                           <i class="fa-solid fa-file-invoice mr-1"></i>Bill
+                       </button>`
+                    : '';
+
+                const trangThaiCell = daKhoa
+                    ? `<div class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-2 rounded-xl border bg-emerald-100 text-emerald-900 border-emerald-300" title="Đã khóa cứng, không thể chỉnh sửa">
+                           <i class="fa-solid fa-lock"></i>
+                           <span>${escHtml(sp.TrangThai)}</span>
+                       </div>`
+                    : `<select onchange="doiTrangThaiSP(${sp.MaGH}, this.value, '${escHtml(sp.TrangThai)}', this)" class="text-xs font-bold px-3 py-2 rounded-xl border cursor-pointer focus:outline-none ${selectCls}">
+                           ${optionsHtml}
+                       </select>`;
+
+                const xoaCell = daKhoa
+                    ? `<span class="inline-flex items-center justify-center text-gray-400 p-2" title="Đã khóa cứng, không thể xóa">
+                           <i class="fa-solid fa-lock text-xs"></i>
+                       </span>`
+                    : `<button onclick="xoaDonSP(${sp.MaGH})" class="text-red-500 hover:bg-red-50 p-2 rounded-lg transition" title="Xóa đơn">
+                           <i class="fa-solid fa-trash"></i>
+                       </button>`;
 
                 return `
                     <tr class="hover:bg-gray-50/80 transition">
                         <td class="py-3.5 px-4 font-bold text-luaGreen">
                             #SP${sp.MaGH}
-                            ${sp.MaThanhToan ? `<span class="block text-[11px] text-amber-700 font-extrabold">${sp.MaThanhToan}</span>` : ''}
+                            ${sp.MaThanhToan ? `<span class="block text-[11px] text-amber-700 font-extrabold">${escHtml(sp.MaThanhToan)}</span>` : ''}
                         </td>
                         <td class="py-3.5 px-4">
-                            <p class="font-bold text-gray-800">${sp.HoTen || 'Nông dân'}</p>
-                            <p class="text-xs text-luaGreen font-semibold">${sp.SoDienThoai}</p>
-                            <p class="text-xs text-gray-400">${sp.DiaChi || 'Chưa cập nhật địa chỉ'}</p>
+                            <p class="font-bold text-gray-800">${escHtml(sp.HoTen || 'Nông dân')}</p>
+                            <p class="text-xs text-luaGreen font-semibold">${escHtml(sp.SoDienThoai)}</p>
+                            <p class="text-xs text-gray-400">${escHtml(sp.DiaChi || 'Chưa cập nhật địa chỉ')}</p>
                         </td>
                         <td class="py-3.5 px-4">
-                            <span class="text-[11px] font-semibold bg-gray-100 text-gray-600 px-2 py-0.5 rounded">${sp.DanhMuc}</span>
-                            <p class="font-semibold text-gray-800 mt-1">${sp.TenSanPham}</p>
-                            <p class="text-xs text-gray-500">${Number(sp.GiaTien).toLocaleString('vi-VN')} đ / ${sp.DonViTinh}</p>
+                            <span class="text-[11px] font-semibold bg-gray-100 text-gray-600 px-2 py-0.5 rounded">${escHtml(sp.DanhMuc)}</span>
+                            <p class="font-semibold text-gray-800 mt-1">${escHtml(sp.TenSanPham)}</p>
+                            <p class="text-xs text-gray-500">${fmtVND(sp.GiaTien)} / ${escHtml(sp.DonViTinh)}</p>
                         </td>
                         <td class="py-3.5 px-4 text-center font-bold">${sp.SoLuong}</td>
                         <td class="py-3.5 px-4 text-right">
-                            <span class="font-black text-luaYellow">${thanhTien.toLocaleString('vi-VN')} đ</span>
+                            <span class="font-black text-luaYellow">${fmtVND(thanhTien)}</span>
                             ${cocBadgeHtml}
                         </td>
-                        <td class="py-3.5 px-4 text-xs text-gray-500">${thoiGian}</td>
-                        <td class="py-3.5 px-4">
-                            <select onchange="doiTrangThaiSP(${sp.MaGH}, this.value)" class="text-xs font-bold px-3 py-2 rounded-xl border cursor-pointer focus:outline-none ${selectCls}">
-                                ${optionsHtml}
-                            </select>
-                        </td>
+                        <td class="py-3.5 px-4 text-xs text-gray-500">${escHtml(thoiGian)}</td>
+                        <td class="py-3.5 px-4">${trangThaiCell}</td>
                         <td class="py-3.5 px-4 text-center">
-                            <button onclick="xoaDonSP(${sp.MaGH})" class="text-red-500 hover:bg-red-50 p-2 rounded-lg transition" title="Xóa đơn">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
+                            <div class="inline-flex items-center gap-1">${billBtn}${xoaCell}</div>
                         </td>
                     </tr>
                 `;
@@ -555,67 +523,89 @@
                 'Đã đặt cọc (30%)',
                 'Đang thuê / Đã đặt lịch',
                 'Đang thực hiện',
-                'Đã thanh toán & Hoàn thành',
+                TRANG_THAI_KHOA,
                 'Đã hủy',
                 'Chờ xác nhận'
             ];
 
             tbody.innerHTML = ds.map(m => {
+                const daKhoa = m.TrangThai === TRANG_THAI_KHOA;
                 const tongTien = Number(m.GiaThue) * Number(m.SoCong);
                 const tienCoc = Number(m.TienCoc || 0);
-                const conThu = Math.max(0, tongTien - tienCoc);
                 const selectCls = mauSelectTrangThai(m.TrangThai);
 
                 const optionsHtml = cacTrangThaiMay.map(tt =>
-                    `<option value="${tt}" ${m.TrangThai === tt ? 'selected' : ''}>${tt}</option>`
+                    `<option value="${escHtml(tt)}" ${m.TrangThai === tt ? 'selected' : ''}>${escHtml(tt)}</option>`
                 ).join('');
 
                 const cocMayBadgeHtml = tienCoc > 0
-                    ? `<span class="block text-[11px] text-teal-700 font-semibold mt-0.5">Cọc 30%: ${tienCoc.toLocaleString('vi-VN')} đ</span>
-                       <span class="block text-[11px] text-gray-500">Còn thu: ${conThu.toLocaleString('vi-VN')} đ</span>`
+                    ? `<span class="block text-[11px] text-teal-700 font-semibold mt-0.5">Cọc 30%: ${fmtVND(tienCoc)}</span>
+                       <span class="block text-[11px] text-gray-500">Còn thu: ${fmtVND(daKhoa ? 0 : Math.max(0, tongTien - tienCoc))}</span>`
                     : '';
+
+                const trangThaiCell = daKhoa
+                    ? `<div class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-2 rounded-xl border bg-emerald-100 text-emerald-900 border-emerald-300" title="Đã khóa cứng, không thể chỉnh sửa">
+                           <i class="fa-solid fa-lock"></i>
+                           <span>${escHtml(m.TrangThai)}</span>
+                       </div>`
+                    : `<select onchange="doiTrangThaiMay(${m.MaDatMay}, this.value, '${escHtml(m.TrangThai)}', this)" class="text-xs font-bold px-3 py-2 rounded-xl border cursor-pointer focus:outline-none ${selectCls}">
+                           ${optionsHtml}
+                       </select>`;
+
+                const xoaCell = daKhoa
+                    ? `<span class="inline-flex items-center justify-center text-gray-400 p-2" title="Đã khóa cứng, không thể xóa">
+                           <i class="fa-solid fa-lock text-xs"></i>
+                       </span>`
+                    : `<button onclick="xoaDonMay(${m.MaDatMay})" class="text-red-500 hover:bg-red-50 p-2 rounded-lg transition" title="Xóa phiếu thuê">
+                           <i class="fa-solid fa-trash"></i>
+                       </button>`;
 
                 return `
                     <tr class="hover:bg-gray-50/80 transition">
                         <td class="py-3.5 px-4 font-bold text-amber-800">
                             #TM${m.MaDatMay}
-                            ${m.MaThanhToan ? `<span class="block text-[11px] text-luaGreen font-extrabold">${m.MaThanhToan}</span>` : ''}
+                            ${m.MaThanhToan ? `<span class="block text-[11px] text-luaGreen font-extrabold">${escHtml(m.MaThanhToan)}</span>` : ''}
                         </td>
                         <td class="py-3.5 px-4">
-                            <p class="font-bold text-gray-800">${m.HoTen || 'Nông dân'}</p>
-                            <p class="text-xs text-luaGreen font-semibold">${m.SoDienThoai}</p>
-                            <p class="text-xs text-gray-400">${m.DiaChi || ''}</p>
+                            <p class="font-bold text-gray-800">${escHtml(m.HoTen || 'Nông dân')}</p>
+                            <p class="text-xs text-luaGreen font-semibold">${escHtml(m.SoDienThoai)}</p>
+                            <p class="text-xs text-gray-400">${escHtml(m.DiaChi || '')}</p>
                         </td>
                         <td class="py-3.5 px-4">
-                            <span class="text-[11px] font-semibold bg-amber-50 text-amber-800 px-2 py-0.5 rounded">${m.LoaiMay}</span>
-                            <p class="font-semibold text-gray-800 mt-1">${m.TenMay}</p>
-                            <p class="text-xs text-gray-500">${Number(m.GiaThue).toLocaleString('vi-VN')} đ × <strong>${m.SoCong} ${m.DonViTinh || 'công'}</strong></p>
+                            <span class="text-[11px] font-semibold bg-amber-50 text-amber-800 px-2 py-0.5 rounded">${escHtml(m.LoaiMay)}</span>
+                            <p class="font-semibold text-gray-800 mt-1">${escHtml(m.TenMay)}</p>
+                            <p class="text-xs text-gray-500">${fmtVND(m.GiaThue)} × <strong>${m.SoCong} ${escHtml(m.DonViTinh || 'công')}</strong></p>
                         </td>
                         <td class="py-3.5 px-4 text-xs space-y-1">
-                            <p class="text-gray-700"><i class="fa-solid fa-calendar-days text-luaGreen mr-1"></i> Ngày thuê: <strong>${m.NgayThue || 'Chưa chọn ngày'}</strong></p>
-                            <p class="text-luaGreen font-semibold"><i class="fa-regular fa-clock text-luaGreen mr-1"></i> Ca thuê: <strong>${m.KhungGio || 'Chưa chọn ca'}</strong></p>
-                            <p class="text-gray-500"><i class="fa-solid fa-location-dot text-amber-600 mr-1"></i> ${m.GhiChu || 'Không có ghi chú'}</p>
+                            <p class="text-gray-700"><i class="fa-solid fa-calendar-days text-luaGreen mr-1"></i> Ngày thuê: <strong>${escHtml(m.NgayThue || 'Chưa chọn ngày')}</strong></p>
+                            <p class="text-luaGreen font-semibold"><i class="fa-regular fa-clock text-luaGreen mr-1"></i> Ca thuê: <strong>${escHtml(m.KhungGio || 'Chưa chọn ca')}</strong></p>
+                            <p class="text-gray-500"><i class="fa-solid fa-location-dot text-amber-600 mr-1"></i> ${escHtml(m.GhiChu || 'Không có ghi chú')}</p>
                         </td>
                         <td class="py-3.5 px-4 text-right">
-                            <span class="font-black text-luaYellow">${tongTien.toLocaleString('vi-VN')} đ</span>
+                            <span class="font-black text-luaYellow">${fmtVND(tongTien)}</span>
                             ${cocMayBadgeHtml}
                         </td>
-                        <td class="py-3.5 px-4">
-                            <select onchange="doiTrangThaiMay(${m.MaDatMay}, this.value)" class="text-xs font-bold px-3 py-2 rounded-xl border cursor-pointer focus:outline-none ${selectCls}">
-                                ${optionsHtml}
-                            </select>
-                        </td>
-                        <td class="py-3.5 px-4 text-center">
-                            <button onclick="xoaDonMay(${m.MaDatMay})" class="text-red-500 hover:bg-red-50 p-2 rounded-lg transition" title="Xóa phiếu thuê">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </td>
+                        <td class="py-3.5 px-4">${trangThaiCell}</td>
+                        <td class="py-3.5 px-4 text-center">${xoaCell}</td>
                     </tr>
                 `;
             }).join('');
         }
 
-        async function doiTrangThaiSP(maGH, trangThaiMoi) {
+        async function doiTrangThaiSP(maGH, trangThaiMoi, trangThaiCu, selectEl) {
+            if (trangThaiCu === TRANG_THAI_KHOA) {
+                if (selectEl) selectEl.value = TRANG_THAI_KHOA;
+                return;
+            }
+            if (trangThaiMoi === TRANG_THAI_KHOA) {
+                const ok = await xacNhanThongBao(
+                    'Xác nhận chuyển sang "Đã thanh toán & Hoàn thành"? Sau khi lưu, đơn sẽ bị khóa cứng: KHÔNG thể sửa trạng thái hay xóa.'
+                );
+                if (!ok) {
+                    if (selectEl) selectEl.value = trangThaiCu;
+                    return;
+                }
+            }
             try {
                 const res = await fetch('/api/admin/don-hang/san-pham', {
                     method: 'PUT',
@@ -634,7 +624,20 @@
             }
         }
 
-        async function doiTrangThaiMay(maDatMay, trangThaiMoi) {
+        async function doiTrangThaiMay(maDatMay, trangThaiMoi, trangThaiCu, selectEl) {
+            if (trangThaiCu === TRANG_THAI_KHOA) {
+                if (selectEl) selectEl.value = TRANG_THAI_KHOA;
+                return;
+            }
+            if (trangThaiMoi === TRANG_THAI_KHOA) {
+                const ok = await xacNhanThongBao(
+                    'Xác nhận chuyển sang "Đã thanh toán & Hoàn thành"? Sau khi lưu, phiếu sẽ bị khóa cứng: KHÔNG thể sửa trạng thái hay xóa.'
+                );
+                if (!ok) {
+                    if (selectEl) selectEl.value = trangThaiCu;
+                    return;
+                }
+            }
             try {
                 const res = await fetch('/api/admin/don-hang/thue-may', {
                     method: 'PUT',
@@ -655,14 +658,152 @@
 
         async function xoaDonSP(maGH) {
             if (!await xacNhanThongBao('Xóa đơn sản phẩm này khỏi hệ thống?')) return;
-            await fetch(`/api/gio-hang/san-pham/${maGH}`, { method: 'DELETE' });
+            const res = await fetch(`/api/gio-hang/san-pham/${maGH}`, { method: 'DELETE' });
+            const result = await res.json().catch(() => ({}));
+            if (!res.ok || result.success === false) {
+                alert('❌ ' + (result.message || 'Không thể xóa đơn hàng!'));
+            }
             taiDuLieuAdmin();
         }
 
         async function xoaDonMay(maDatMay) {
             if (!await xacNhanThongBao('Xóa phiếu thuê máy này khỏi hệ thống?')) return;
-            await fetch(`/api/gio-hang/thue-may/${maDatMay}`, { method: 'DELETE' });
+            const res = await fetch(`/api/gio-hang/thue-may/${maDatMay}`, { method: 'DELETE' });
+            const result = await res.json().catch(() => ({}));
+            if (!res.ok || result.success === false) {
+                alert('❌ ' + (result.message || 'Không thể xóa phiếu thuê!'));
+            }
             taiDuLieuAdmin();
+        }
+
+        function moXuatBill(maThanhToan, maGHFallback) {
+            const nhom = dsDonSP.filter(d =>
+                d.TrangThai !== 'Đã hủy' &&
+                (maThanhToan ? d.MaThanhToan === maThanhToan : d.MaGH === maGHFallback)
+            );
+            if (!nhom.length) return;
+
+            const first = nhom[0];
+            const daHoanTat = nhom.every(d => d.TrangThai === TRANG_THAI_KHOA);
+            const tongTien = nhom.reduce((s, d) => s + Number(d.GiaTien || 0) * Number(d.SoLuong || 0), 0);
+            const daCoc = nhom.reduce((s, d) => s + Number(d.TienCoc ?? Math.round(Number(d.GiaTien || 0) * Number(d.SoLuong || 0) * 0.3)), 0);
+            const conThuCOD = daHoanTat ? 0 : Math.max(0, tongTien - daCoc);
+
+            const theoLoai = {};
+            let tongMon = 0;
+            nhom.forEach(d => {
+                const loai = d.DanhMuc || 'Vật tư';
+                const dvt = d.DonViTinh || 'đv';
+                const sl = Number(d.SoLuong || 0);
+                tongMon += sl;
+                const key = `${loai} (${dvt})`;
+                theoLoai[key] = (theoLoai[key] || 0) + sl;
+            });
+
+            const maPhieu = maThanhToan ? `BILL-${maThanhToan.replace(/^SEVQR\s*/i, '').replace(/\s+/g, '')}` : `BILL-SP${first.MaGH}`;
+            const ngayIn = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false });
+            const ngayDat = first.NgayThemVN || (first.NgayThem ? new Date(first.NgayThem).toLocaleString('vi-VN') : '--');
+            const qrCODUrl = (!daHoanTat && maThanhToan && conThuCOD > 0) ? taoQrCOD(conThuCOD, maThanhToan) : '';
+
+            const rowsHtml = nhom.map((d, idx) => {
+                const sl = Number(d.SoLuong || 0);
+                const gia = Number(d.GiaTien || 0);
+                return `
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2">${idx + 1}</td>
+                        <td class="py-2">
+                            <div class="font-semibold text-gray-900">${escHtml(d.TenSanPham)}</div>
+                            <div class="text-[11px] text-gray-500">#SP${d.MaGH} • ${escHtml(d.DanhMuc || 'Vật tư')}</div>
+                        </td>
+                        <td class="py-2 text-right">${sl} ${escHtml(d.DonViTinh || '')}</td>
+                        <td class="py-2 text-right">${fmtVND(gia)}</td>
+                        <td class="py-2 text-right font-semibold">${fmtVND(sl * gia)}</td>
+                    </tr>`;
+            }).join('');
+
+            const loaiHtml = Object.entries(theoLoai)
+                .map(([k, v]) => `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-luaGreen text-xs font-bold border border-emerald-200">${escHtml(k)}: ${v}</span>`)
+                .join('');
+
+            document.getElementById('bill-print-area').innerHTML = `
+                <div class="flex items-start justify-between border-b border-gray-300 pb-3 gap-4">
+                    <div class="flex items-center gap-3">
+                        <img src="/hinh-anh/logo-lua-vang.png" alt="Lúa Vàng" class="w-11 h-11 rounded-xl border p-1 bg-white" onerror="this.style.display='none'">
+                        <div>
+                            <div class="text-lg font-black text-luaGreen">LÚA VÀNG AGRITECH</div>
+                            <div class="text-xs text-gray-500">${daHoanTat ? 'Biên nhận giao hàng & đã tất toán 100%' : 'Phiếu giao hàng & đối soát COD'}</div>
+                        </div>
+                    </div>
+                    <div class="text-right text-xs">
+                        <div class="font-black text-gray-900">${escHtml(maPhieu)}</div>
+                        <div class="text-gray-600">CK SePay: <strong>${escHtml(maThanhToan || '--')}</strong></div>
+                        <div class="text-gray-500">In bill: ${escHtml(ngayIn)}</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 bg-gray-50 p-3 rounded-xl text-xs border border-gray-200">
+                    <div><span class="text-gray-500">Nông dân:</span> <strong>${escHtml(first.HoTen || 'Nông dân')}</strong></div>
+                    <div><span class="text-gray-500">SĐT:</span> <strong>${escHtml(first.SoDienThoai || '--')}</strong></div>
+                    <div><span class="text-gray-500">Thời gian đặt:</span> <strong>${escHtml(ngayDat)}</strong></div>
+                    <div><span class="text-gray-500">Trạng thái:</span> <strong class="text-emerald-800">${escHtml(first.TrangThai || '')}</strong></div>
+                    <div class="col-span-2"><span class="text-gray-500">Địa chỉ nhận hàng:</span> <strong>${escHtml(first.DiaChi || 'Chưa cập nhật địa chỉ')}</strong></div>
+                </div>
+
+                <table class="w-full text-xs">
+                    <thead>
+                        <tr class="border-b border-gray-300 text-gray-500 uppercase">
+                            <th class="py-1.5 text-left">#</th>
+                            <th class="py-1.5 text-left">Sản phẩm</th>
+                            <th class="py-1.5 text-right">SL</th>
+                            <th class="py-1.5 text-right">Đơn giá</th>
+                            <th class="py-1.5 text-right">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                </table>
+
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs text-gray-600 font-bold mr-1">Tổng theo loại (${tongMon} món):</span>
+                    ${loaiHtml}
+                </div>
+
+                <div class="grid grid-cols-1 ${qrCODUrl ? 'sm:grid-cols-3' : 'sm:grid-cols-1'} gap-4 border-t border-gray-300 pt-3 items-center">
+                    <div class="${qrCODUrl ? 'sm:col-span-2' : ''} space-y-1.5 text-xs">
+                        <div class="flex justify-between"><span>Tổng giá trị đơn:</span><strong>${fmtVND(tongTien)}</strong></div>
+                        <div class="flex justify-between text-emerald-800"><span>Đã cọc qua SePay (30%):</span><strong>-${fmtVND(daCoc)}</strong></div>
+                        <div class="flex justify-between text-base font-black ${daHoanTat ? 'text-emerald-700' : 'text-amber-700'} pt-1.5 border-t">
+                            <span>${daHoanTat ? 'Còn lại (Đã tất toán 100%):' : 'Còn thu khi giao (COD 70%):'}</span>
+                            <span>${fmtVND(conThuCOD)}</span>
+                        </div>
+                    </div>
+                    ${qrCODUrl ? `
+                        <div class="text-center border rounded-xl p-2 bg-gray-50">
+                            <img src="${qrCODUrl}" alt="QR trả nốt 70%" class="w-28 h-28 mx-auto object-contain">
+                            <div class="text-[10px] font-bold text-gray-600 mt-1">QR trả nốt 70%</div>
+                        </div>` : ''}
+                </div>
+
+                <div class="grid grid-cols-2 gap-6 pt-4 text-center text-xs text-gray-600">
+                    <div>
+                        <div class="font-bold text-gray-800 mb-12">NV giao hàng</div>
+                        <div>(Ký &amp; ghi rõ họ tên)</div>
+                    </div>
+                    <div>
+                        <div class="font-bold text-gray-800 mb-12">Nông dân nhận hàng</div>
+                        <div>(Ký &amp; ghi rõ họ tên)</div>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('modal-bill');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function dongModalBill() {
+            const modal = document.getElementById('modal-bill');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
     </script>
 </body>
