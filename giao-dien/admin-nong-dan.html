@@ -320,6 +320,7 @@
                 <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-amber-900">
                     <p>Hỗ trợ đặt lại mật khẩu cho: <strong id="reset-nd-ten" class="text-gray-900">--</strong></p>
                     <p class="mt-0.5">Số điện thoại: <strong id="reset-nd-sdt-label" class="text-luaGreen">--</strong></p>
+                    <p id="reset-nd-mk-hien-tai" class="mt-1.5 text-[11px] font-semibold text-amber-800">Mật khẩu mới vừa cấp: Chưa ghi nhận trên trình duyệt này</p>
                 </div>
                 <input type="hidden" id="reset-nd-sdt">
                 <div>
@@ -341,6 +342,39 @@
 
     <script>
         let danhSachNongDan = [];
+        const STORAGE_RESET_MK_KEY = 'luaVangResetPasswords';
+
+        function layMapMatKhauDaCap() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_RESET_MK_KEY) || '{}');
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function luuMatKhauDaCap(sdt, matKhau) {
+            const map = layMapMatKhauDaCap();
+            map[String(sdt)] = {
+                matKhau: String(matKhau),
+                thoiGian: new Date().toLocaleString('vi-VN')
+            };
+            localStorage.setItem(STORAGE_RESET_MK_KEY, JSON.stringify(map));
+        }
+
+        function capNhatHienThiMKTrongModal(sdt) {
+            const map = layMapMatKhauDaCap();
+            const info = map[String(sdt)];
+            const el = document.getElementById('reset-nd-mk-hien-tai');
+            const inputMK = document.getElementById('reset-nd-mk');
+
+            if (info && info.matKhau) {
+                el.innerHTML = `Mật khẩu mới vừa cấp: <strong class="font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">${info.matKhau}</strong> <span class="text-gray-500">(${info.thoiGian})</span>`;
+                inputMK.value = info.matKhau;
+            } else {
+                el.textContent = 'Mật khẩu mới vừa cấp: Chưa ghi nhận trên trình duyệt này';
+                inputMK.value = '123456';
+            }
+        }
 
         document.addEventListener('DOMContentLoaded', async function () {
             const rawUser = sessionStorage.getItem('luaVangUser') || localStorage.getItem('luaVangUser');
@@ -509,7 +543,7 @@
             document.getElementById('reset-nd-sdt').value = sdt;
             document.getElementById('reset-nd-sdt-label').innerText = sdt;
             document.getElementById('reset-nd-ten').innerText = ten;
-            document.getElementById('reset-nd-mk').value = '123456';
+            capNhatHienThiMKTrongModal(sdt);
             const modal = document.getElementById('modal-reset-mk');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -533,7 +567,13 @@
             });
             const result = await res.json();
             if (result.success) {
-                alert(`✅ ${result.message}\nMật khẩu mới là: ${matKhauMoi}`);
+                luuMatKhauDaCap(soDienThoai, matKhauMoi);
+                capNhatHienThiMKTrongModal(soDienThoai);
+                if (typeof hienThongBao === 'function') {
+                    await hienThongBao(`${result.message}\nMật khẩu mới là: ${matKhauMoi}`);
+                } else {
+                    alert(`✅ ${result.message}\nMật khẩu mới là: ${matKhauMoi}`);
+                }
                 dongModalResetMK();
             } else {
                 alert('❌ ' + result.message);
