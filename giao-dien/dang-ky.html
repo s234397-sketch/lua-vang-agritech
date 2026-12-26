@@ -101,7 +101,7 @@
             transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
         }
 
-        main > .card-agritech > .text-center {
+        main > .card-agritech > .auth-card-header {
             margin: -2rem -2rem 1.5rem;
             padding: 2rem 1.25rem 1.5rem;
             border-radius: 1.5rem 1.5rem 1rem 1rem;
@@ -112,17 +112,17 @@
             background-position: center;
         }
 
-        main > .card-agritech > .text-center h1,
-        main > .card-agritech > .text-center p,
-        main > .card-agritech > .text-center .text-xl {
+        main > .card-agritech > .auth-card-header h1,
+        main > .card-agritech > .auth-card-header p,
+        main > .card-agritech > .auth-card-header .text-xl {
             color: #fff !important;
         }
 
-        main > .card-agritech > .text-center p {
+        main > .card-agritech > .auth-card-header p {
             color: rgba(236, 253, 245, 0.88) !important;
         }
 
-        main > .card-agritech > .text-center img {
+        main > .card-agritech > .auth-card-header img {
             padding: 4px;
             border-radius: 14px;
             background: rgba(255, 255, 255, 0.94);
@@ -158,7 +158,7 @@
         @media (max-width: 480px) {
             main { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
             main > .card-agritech { padding: 1.25rem !important; }
-            main > .card-agritech > .text-center {
+            main > .card-agritech > .auth-card-header {
                 margin: -1.25rem -1.25rem 1.25rem;
                 padding: 1.5rem 0.85rem 1.25rem;
             }
@@ -182,7 +182,7 @@
     <!-- FORM ĐĂNG KÝ -->
     <main class="max-w-md mx-auto px-4 py-10">
         <div class="card-agritech p-8">
-            <div class="text-center mb-8">
+            <div class="auth-card-header text-center mb-8">
                 <div class="inline-flex items-center gap-3 text-left mx-auto mb-4">
                     <img src="/hinh-anh/logo-lua-vang.png" alt="Lúa Vàng AgriTech" class="h-16 w-auto object-contain shrink-0">
                     <div class="flex flex-col">
@@ -234,7 +234,7 @@
                 </button>
             </form>
 
-            <div class="mt-6 text-center text-sm text-gray-500">
+            <div class="auth-card-footer mt-6 text-center text-sm">
                 Đã có tài khoản rồi? 
                 <a href="/dang-nhap.html" class="text-luaGreen font-bold hover:underline">Đăng nhập tại đây</a>
             </div>
