@@ -264,7 +264,7 @@
                 .replace(/\n/g, '<br>');
         }
 
-        function dinhDangGioVN(ngay) {
+        function dinhDangNgayGioVN(ngay) {
             if (!ngay) return '';
             let raw = String(ngay).trim();
             if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(raw)) {
@@ -272,12 +272,18 @@
             }
             const d = new Date(raw);
             if (isNaN(d.getTime())) return raw;
-            return d.toLocaleTimeString('vi-VN', {
+            const parts = new Intl.DateTimeFormat('vi-VN', {
                 timeZone: 'Asia/Ho_Chi_Minh',
                 hour: '2-digit',
                 minute: '2-digit',
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
                 hour12: false
-            });
+            }).formatToParts(d);
+            const map = {};
+            parts.forEach(p => { map[p.type] = p.value; });
+            return `${map.hour}:${map.minute} ${map.day}/${map.month}/${map.year}`;
         }
 
         document.addEventListener("DOMContentLoaded", function() {
@@ -359,7 +365,7 @@
                         `;
                     } else {
                         messages.forEach(msg => {
-                            const thoiGian = dinhDangGioVN(msg.NgayGui);
+                            const thoiGian = dinhDangNgayGioVN(msg.NgayGui);
                             const noiDungFormatted = dinhDangNoiDung(msg.NoiDung);
 
                             if (msg.NguoiGui === 'admin') {
@@ -374,7 +380,7 @@
                                                 ${isAI ? 'Trợ Lý AI Lúa Vàng' : 'Admin Lúa Vàng'}
                                             </p>
                                             <div class="text-sm leading-relaxed">${noiDungFormatted}</div>
-                                            <span class="text-[10px] text-gray-400 mt-1.5 block">${thoiGian}</span>
+                                            <span class="text-[10px] text-gray-400 mt-1.5 block">${escapeHtml(thoiGian)}</span>
                                         </div>
                                     </div>
                                 `;
@@ -384,7 +390,7 @@
                                         <div class="bg-emerald-100 p-4 rounded-2xl shadow-sm max-w-[75%] text-gray-800">
                                             <p class="font-bold text-luaGreen text-xs mb-1 text-right">Bạn (Nông dân)</p>
                                             <div class="text-sm leading-relaxed">${noiDungFormatted}</div>
-                                            <span class="text-[10px] text-gray-500 mt-1.5 block text-right">${thoiGian}</span>
+                                            <span class="text-[10px] text-gray-500 mt-1.5 block text-right">${escapeHtml(thoiGian)}</span>
                                         </div>
                                         <div class="w-9 h-9 rounded-full bg-emerald-200 text-luaGreen flex items-center justify-center text-xs flex-shrink-0 font-bold">
                                             ${escapeHtml((msg.HoTen || 'ND').substring(0, 2).toUpperCase())}

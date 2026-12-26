@@ -299,20 +299,31 @@
                 .replace(/\n/g, '<br>');
         }
 
-        function dinhDangGioVN(ngay) {
+        function dinhDangNgayGioVN(ngay) {
             if (!ngay) return '';
-            let raw = String(ngay).trim();
+            if (typeof ngay === 'number') {
+                const dNum = new Date(ngay);
+                if (isNaN(dNum.getTime())) return '';
+                ngay = dNum;
+            }
+            let raw = ngay instanceof Date ? ngay.toISOString() : String(ngay).trim();
             if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(raw)) {
                 raw = raw.replace(' ', 'T') + '+07:00';
             }
             const d = new Date(raw);
-            if (isNaN(d.getTime())) return raw;
-            return d.toLocaleTimeString('vi-VN', {
+            if (isNaN(d.getTime())) return String(ngay);
+            const parts = new Intl.DateTimeFormat('vi-VN', {
                 timeZone: 'Asia/Ho_Chi_Minh',
                 hour: '2-digit',
                 minute: '2-digit',
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
                 hour12: false
-            });
+            }).formatToParts(d);
+            const map = {};
+            parts.forEach(p => { map[p.type] = p.value; });
+            return `${map.hour}:${map.minute} ${map.day}/${map.month}/${map.year}`;
         }
 
         function chuVietTat(hoTen) {
@@ -320,7 +331,7 @@
         }
 
         function gioPhut(ngay) {
-            return dinhDangGioVN(ngay);
+            return dinhDangNgayGioVN(ngay);
         }
 
         function laTinAI(msg) {
@@ -393,7 +404,7 @@
             tatCaTinNhan.forEach(item => {
                 const sdt = item.SoDienThoai;
                 if (!map[sdt]) {
-                    map[sdt] = { soDienThoai: sdt, hoTen: 'Nông dân', noiDungCuoi: '', ngayCuoi: 0, chuaDoc: 0 };
+                    map[sdt] = { soDienThoai: sdt, hoTen: 'Nông dân', noiDungCuoi: '', ngayCuoi: 0, ngayCuoiText: '', chuaDoc: 0 };
                 }
                 const nd = map[sdt];
                 const t = new Date(item.NgayGui).getTime();
@@ -405,6 +416,7 @@
 
                 if (t >= nd.ngayCuoi) {
                     nd.ngayCuoi = t;
+                    nd.ngayCuoiText = dinhDangNgayGioVN(item.NgayGui);
                     nd.noiDungCuoi = item.NoiDung;
                     nd.nguoiGuiCuoi = item.NguoiGui;
                 }
@@ -430,7 +442,7 @@
                 );
             }
 
-            const dauVan = JSON.stringify([sdtDangChon, danhSach.map(nd => [nd.soDienThoai, nd.hoTen, nd.noiDungCuoi, nd.ngayCuoi, nd.chuaDoc])]);
+            const dauVan = JSON.stringify([sdtDangChon, danhSach.map(nd => [nd.soDienThoai, nd.hoTen, nd.noiDungCuoi, nd.ngayCuoi, nd.ngayCuoiText, nd.chuaDoc])]);
             if (dauVan === dauVanListCu) return;
             dauVanListCu = dauVan;
 
@@ -453,11 +465,11 @@
                             ${chuVietTat(nd.hoTen)}
                         </div>
                         <div class="flex-1 min-w-0">
-                            <div class="flex items-center justify-between">
+                            <div class="flex items-center justify-between gap-2">
                                 <p class="font-bold text-sm ${coChuaDoc ? 'text-gray-900' : 'text-gray-800'} truncate">${escapeHtml(nd.hoTen)}</p>
-                                <span class="flex items-center space-x-1.5 ml-2 flex-shrink-0">
+                                <span class="flex items-center space-x-1.5 flex-shrink-0">
                                     ${coChuaDoc ? '<span class="w-2.5 h-2.5 bg-red-500 rounded-full" title="Có tin nhắn mới chưa đọc"></span>' : ''}
-                                    <span class="text-[10px] text-gray-400">${gioPhut(nd.ngayCuoi)}</span>
+                                    <span class="text-[10px] text-gray-400 whitespace-nowrap">${escapeHtml(nd.ngayCuoiText || gioPhut(nd.ngayCuoi))}</span>
                                 </span>
                             </div>
                             <p class="text-xs ${coChuaDoc ? 'text-gray-800 font-semibold' : 'text-gray-500'} truncate">${escapeHtml(xemTruoc)}</p>
@@ -523,7 +535,7 @@
                             <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-gray-100 max-w-[80%] text-gray-800">
                                 <p class="font-bold text-luaGreen text-xs mb-1">${escapeHtml(msg.HoTen)}</p>
                                 <div class="leading-relaxed">${noiDung}</div>
-                                <span class="text-[10px] text-gray-400 mt-1 block">${gio}</span>
+                                <span class="text-[10px] text-gray-400 mt-1 block">${escapeHtml(gio)}</span>
                             </div>
                         </div>
                     `;
@@ -535,7 +547,7 @@
                             <div class="bg-amber-50 border border-amber-200 p-3.5 rounded-2xl shadow-sm max-w-[80%] text-gray-800">
                                 <p class="font-bold text-amber-700 text-xs mb-1 text-right">Trợ lý AI (tự động)</p>
                                 <div class="leading-relaxed">${noiDung}</div>
-                                <span class="text-[10px] text-gray-400 mt-1 block text-right">${gio}</span>
+                                <span class="text-[10px] text-gray-400 mt-1 block text-right">${escapeHtml(gio)}</span>
                             </div>
                             <div class="w-8 h-8 rounded-full bg-amber-600 text-white flex items-center justify-center text-xs flex-shrink-0">
                                 <i class="fa-solid fa-robot"></i>
@@ -549,7 +561,7 @@
                         <div class="bg-luaGreen text-white p-3.5 rounded-2xl shadow-sm max-w-[80%]">
                             <p class="font-bold text-emerald-200 text-xs mb-1 text-right">Admin (Bạn)</p>
                             <div class="leading-relaxed">${noiDung}</div>
-                            <span class="text-[10px] text-emerald-200 mt-1 block text-right">${gio}</span>
+                            <span class="text-[10px] text-emerald-200 mt-1 block text-right">${escapeHtml(gio)}</span>
                         </div>
                         <div class="w-8 h-8 rounded-full bg-luaGreen text-white flex items-center justify-center text-xs flex-shrink-0 font-bold">
                             <i class="fa-solid fa-user-shield"></i>
