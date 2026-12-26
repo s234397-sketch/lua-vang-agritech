@@ -107,7 +107,7 @@
                     Quản Lý Thanh Toán, Đơn Hàng & Thuê Máy
                 </h1>
                 <p class="text-sm text-gray-500 mt-1">
-                    Theo dõi, xuất bill giao hàng và khóa cứng các đơn đã thanh toán hoàn tất
+                    Theo dõi, xuất bill giao hàng / điều máy và khóa cứng các đơn đã thanh toán hoàn tất
                 </p>
             </div>
 
@@ -222,7 +222,7 @@
                             <th class="py-3.5 px-4">Lịch & Ruộng thuê</th>
                             <th class="py-3.5 px-4 text-right">Tổng tiền / Cọc</th>
                             <th class="py-3.5 px-4">Trạng thái điều máy / Thanh toán</th>
-                            <th class="py-3.5 px-4 text-center">Xóa</th>
+                            <th class="py-3.5 px-4 text-center">Bill / Xóa</th>
                         </tr>
                     </thead>
                     <tbody id="tbody-don-may" class="divide-y divide-gray-100 text-sm"></tbody>
@@ -231,11 +231,11 @@
         </section>
     </main>
 
-    <!-- MODAL BILL / PHIẾU GIAO HÀNG -->
+    <!-- MODAL BILL / PHIẾU GIAO HÀNG & ĐIỀU MÁY -->
     <div id="modal-bill" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden">
             <div id="modal-bill-toolbar" class="px-5 py-3.5 bg-luaGreen text-white flex items-center justify-between">
-                <span class="font-bold text-sm"><i class="fa-solid fa-file-invoice mr-2"></i>Hóa Đơn / Phiếu Giao Hàng</span>
+                <span class="font-bold text-sm"><i class="fa-solid fa-file-invoice mr-2"></i>Hóa Đơn / Phiếu Giao Hàng & Điều Máy</span>
                 <button type="button" onclick="dongModalBill()" class="text-emerald-100 hover:text-white text-xl leading-none">&times;</button>
             </div>
             <div id="bill-print-area" class="p-6 overflow-y-auto text-sm text-gray-800 space-y-4"></div>
@@ -530,6 +530,7 @@
 
             tbody.innerHTML = ds.map(m => {
                 const daKhoa = m.TrangThai === TRANG_THAI_KHOA;
+                const choPhepBillMay = ['Đã đặt cọc (30%)', 'Đang thuê / Đã đặt lịch', 'Đang thực hiện', TRANG_THAI_KHOA].includes(m.TrangThai);
                 const tongTien = Number(m.GiaThue) * Number(m.SoCong);
                 const tienCoc = Number(m.TienCoc || 0);
                 const selectCls = mauSelectTrangThai(m.TrangThai);
@@ -541,6 +542,12 @@
                 const cocMayBadgeHtml = tienCoc > 0
                     ? `<span class="block text-[11px] text-teal-700 font-semibold mt-0.5">Cọc 30%: ${fmtVND(tienCoc)}</span>
                        <span class="block text-[11px] text-gray-500">Còn thu: ${fmtVND(daKhoa ? 0 : Math.max(0, tongTien - tienCoc))}</span>`
+                    : '';
+
+                const billMayBtn = choPhepBillMay
+                    ? `<button onclick="moXuatBillMay('${escHtml(m.MaThanhToan || '')}', ${m.MaDatMay})" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-2.5 py-1.5 rounded-lg text-xs font-bold" title="Xuất bill thuê máy">
+                           <i class="fa-solid fa-file-invoice mr-1"></i>Bill
+                       </button>`
                     : '';
 
                 const trangThaiCell = daKhoa
@@ -586,7 +593,9 @@
                             ${cocMayBadgeHtml}
                         </td>
                         <td class="py-3.5 px-4">${trangThaiCell}</td>
-                        <td class="py-3.5 px-4 text-center">${xoaCell}</td>
+                        <td class="py-3.5 px-4 text-center">
+                            <div class="inline-flex items-center gap-1">${billMayBtn}${xoaCell}</div>
+                        </td>
                     </tr>
                 `;
             }).join('');
@@ -790,6 +799,130 @@
                     </div>
                     <div>
                         <div class="font-bold text-gray-800 mb-12">Nông dân nhận hàng</div>
+                        <div>(Ký &amp; ghi rõ họ tên)</div>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('modal-bill');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function moXuatBillMay(maThanhToan, maDatMayFallback) {
+            const nhom = dsDonMay.filter(m =>
+                m.TrangThai !== 'Đã hủy' &&
+                (maThanhToan ? m.MaThanhToan === maThanhToan : m.MaDatMay === maDatMayFallback)
+            );
+            if (!nhom.length) return;
+
+            const first = nhom[0];
+            const daHoanTat = nhom.every(m => m.TrangThai === TRANG_THAI_KHOA);
+            const tongTien = nhom.reduce((s, m) => s + Number(m.GiaThue || 0) * Number(m.SoCong || 0), 0);
+            const daCoc = nhom.reduce((s, m) => s + Number(m.TienCoc ?? Math.round(Number(m.GiaThue || 0) * Number(m.SoCong || 0) * 0.3)), 0);
+            const conThuCOD = daHoanTat ? 0 : Math.max(0, tongTien - daCoc);
+
+            const theoLoai = {};
+            let tongCong = 0;
+            nhom.forEach(m => {
+                const loai = m.LoaiMay || 'Thiết bị';
+                const dvt = m.DonViTinh || 'công';
+                const sl = Number(m.SoCong || 0);
+                tongCong += sl;
+                const key = `${loai} (${dvt})`;
+                theoLoai[key] = (theoLoai[key] || 0) + sl;
+            });
+
+            const maPhieu = maThanhToan ? `BILL-TM-${maThanhToan.replace(/^SEVQR\s*/i, '').replace(/\s+/g, '')}` : `BILL-TM${first.MaDatMay}`;
+            const ngayIn = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false });
+            const ngayTao = first.NgayTaoVN || (first.NgayTao ? new Date(first.NgayTao).toLocaleString('vi-VN') : '--');
+            const qrCODUrl = (!daHoanTat && maThanhToan && conThuCOD > 0) ? taoQrCOD(conThuCOD, maThanhToan) : '';
+
+            const rowsHtml = nhom.map((m, idx) => {
+                const sl = Number(m.SoCong || 0);
+                const gia = Number(m.GiaThue || 0);
+                return `
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2">${idx + 1}</td>
+                        <td class="py-2">
+                            <div class="font-semibold text-gray-900">${escHtml(m.TenMay)}</div>
+                            <div class="text-[11px] text-gray-500">#TM${m.MaDatMay} • ${escHtml(m.NgayThue || '--')} (${escHtml(m.KhungGio || '--')})</div>
+                        </td>
+                        <td class="py-2 text-right">${sl} ${escHtml(m.DonViTinh || 'công')}</td>
+                        <td class="py-2 text-right">${fmtVND(gia)}</td>
+                        <td class="py-2 text-right font-semibold">${fmtVND(sl * gia)}</td>
+                    </tr>`;
+            }).join('');
+
+            const loaiHtml = Object.entries(theoLoai)
+                .map(([k, v]) => `<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 text-xs font-bold border border-amber-200">${escHtml(k)}: ${v}</span>`)
+                .join('');
+
+            document.getElementById('bill-print-area').innerHTML = `
+                <div class="flex items-start justify-between border-b border-gray-300 pb-3 gap-4">
+                    <div class="flex items-center gap-3">
+                        <img src="/hinh-anh/logo-lua-vang.png" alt="Lúa Vàng" class="w-11 h-11 rounded-xl border p-1 bg-white" onerror="this.style.display='none'">
+                        <div>
+                            <div class="text-lg font-black text-luaGreen">LÚA VÀNG AGRITECH</div>
+                            <div class="text-xs text-gray-500">${daHoanTat ? 'Biên nhận thuê máy & đã tất toán 100%' : 'Phiếu điều máy & đối soát COD'}</div>
+                        </div>
+                    </div>
+                    <div class="text-right text-xs">
+                        <div class="font-black text-gray-900">${escHtml(maPhieu)}</div>
+                        <div class="text-gray-600">CK SePay: <strong>${escHtml(maThanhToan || '--')}</strong></div>
+                        <div class="text-gray-500">In bill: ${escHtml(ngayIn)}</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 bg-gray-50 p-3 rounded-xl text-xs border border-gray-200">
+                    <div><span class="text-gray-500">Nông dân:</span> <strong>${escHtml(first.HoTen || 'Nông dân')}</strong></div>
+                    <div><span class="text-gray-500">SĐT:</span> <strong>${escHtml(first.SoDienThoai || '--')}</strong></div>
+                    <div><span class="text-gray-500">Thời gian đặt:</span> <strong>${escHtml(ngayTao)}</strong></div>
+                    <div><span class="text-gray-500">Trạng thái:</span> <strong class="text-emerald-800">${escHtml(first.TrangThai || '')}</strong></div>
+                    <div class="col-span-2"><span class="text-gray-500">Ruộng / Địa chỉ:</span> <strong>${escHtml(first.GhiChu || first.DiaChi || 'Chưa cập nhật')}</strong></div>
+                </div>
+
+                <table class="w-full text-xs">
+                    <thead>
+                        <tr class="border-b border-gray-300 text-gray-500 uppercase">
+                            <th class="py-1.5 text-left">#</th>
+                            <th class="py-1.5 text-left">Thiết bị &amp; Ca thuê</th>
+                            <th class="py-1.5 text-right">KL</th>
+                            <th class="py-1.5 text-right">Đơn giá</th>
+                            <th class="py-1.5 text-right">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                </table>
+
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs text-gray-600 font-bold mr-1">Tổng theo loại (${tongCong} đv):</span>
+                    ${loaiHtml}
+                </div>
+
+                <div class="grid grid-cols-1 ${qrCODUrl ? 'sm:grid-cols-3' : 'sm:grid-cols-1'} gap-4 border-t border-gray-300 pt-3 items-center">
+                    <div class="${qrCODUrl ? 'sm:col-span-2' : ''} space-y-1.5 text-xs">
+                        <div class="flex justify-between"><span>Tổng giá trị thuê:</span><strong>${fmtVND(tongTien)}</strong></div>
+                        <div class="flex justify-between text-emerald-800"><span>Đã cọc qua SePay (30%):</span><strong>-${fmtVND(daCoc)}</strong></div>
+                        <div class="flex justify-between text-base font-black ${daHoanTat ? 'text-emerald-700' : 'text-amber-700'} pt-1.5 border-t">
+                            <span>${daHoanTat ? 'Còn lại (Đã tất toán 100%):' : 'Còn thu sau thuê (70%):'}</span>
+                            <span>${fmtVND(conThuCOD)}</span>
+                        </div>
+                    </div>
+                    ${qrCODUrl ? `
+                        <div class="text-center border rounded-xl p-2 bg-gray-50">
+                            <img src="${qrCODUrl}" alt="QR trả nốt 70%" class="w-28 h-28 mx-auto object-contain">
+                            <div class="text-[10px] font-bold text-gray-600 mt-1">QR trả nốt 70%</div>
+                        </div>` : ''}
+                </div>
+
+                <div class="grid grid-cols-2 gap-6 pt-4 text-center text-xs text-gray-600">
+                    <div>
+                        <div class="font-bold text-gray-800 mb-12">NV điều máy</div>
+                        <div>(Ký &amp; ghi rõ họ tên)</div>
+                    </div>
+                    <div>
+                        <div class="font-bold text-gray-800 mb-12">Nông dân xác nhận</div>
                         <div>(Ký &amp; ghi rõ họ tên)</div>
                     </div>
                 </div>
